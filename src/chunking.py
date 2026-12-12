@@ -158,6 +158,8 @@ def chunk_markdown(files: list[File], max_chars: int = 1200, overlap: int = 150,
                                     chunk_idx += 1
                             current = ""  # Reset buffer since we already emitted all pieces
 
+                #LEFTOVER
+                
                 if len(current) >= min_chars:  # FIX: Skip tiny leftover fragments under 40 chars
                     content = f"Document: {file.title} | Section: {file.section}\n\n{current}"
                     # create new chunk

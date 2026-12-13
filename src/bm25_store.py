@@ -47,7 +47,7 @@ def get_retriever(name:r_name)->bm25s.BM25:
 
 
 @validate_call    
-def query(name: r_name, query_text: str, top_k: int = 5) -> list[dict]:
+def search_bm25(name: r_name, query_text: str, top_k: int = 5) -> list[dict]:
     if not query_text.strip():
         return []
     retriever=get_retriever(name)

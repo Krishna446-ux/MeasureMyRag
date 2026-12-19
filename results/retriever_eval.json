@@ -1,51 +1,65 @@
 {
   "vector_simple": {
-    "Recall@10": 0.8571428571428571,
-    "MRR@10": 0.721655328798186,
-    "  Missed queries (6)": [
+    "Recall@5": 0.8095238095238095,
+    "MRR@5": 0.7103174603174602,
+    "Missed queries (8)": [
       "eval_006",
       "eval_007",
       "eval_008",
       "eval_020",
+      "eval_021",
+      "eval_025",
       "eval_035",
       "eval_041"
     ]
   },
   "vector_markdown": {
-    "Recall@10": 0.8571428571428571,
-    "MRR@10": 0.7063492063492064,
-    "  Missed queries (6)": [
+    "Recall@5": 0.7857142857142857,
+    "MRR@5": 0.6825396825396826,
+    "Missed queries (9)": [
       "eval_006",
       "eval_007",
       "eval_008",
       "eval_017",
       "eval_020",
+      "eval_031",
+      "eval_037",
+      "eval_038",
       "eval_041"
     ]
   },
   "bm25_simple": {
-    "Recall@10": 0.9642857142857143,
-    "MRR@10": 0.7049603174603175,
-    "  Missed queries (1)": [
-      "eval_006"
+    "Recall@5": 0.8690476190476191,
+    "MRR@5": 0.6833333333333333,
+    "Missed queries (5)": [
+      "eval_005",
+      "eval_006",
+      "eval_007",
+      "eval_017",
+      "eval_025"
     ]
   },
   "bm25_markdown": {
-    "Recall@10": 0.9166666666666666,
-    "MRR@10": 0.7710317460317461,
-    "  Missed queries (3)": [
+    "Recall@5": 0.8452380952380952,
+    "MRR@5": 0.7579365079365079,
+    "Missed queries (6)": [
       "eval_006",
       "eval_007",
-      "eval_018"
+      "eval_008",
+      "eval_017",
+      "eval_018",
+      "eval_038"
     ]
   },
   "hybrid_markdown": {
-    "Recall@10": 0.9166666666666666,
-    "MRR@10": 0.7853174603174603,
-    "  Missed queries (3)": [
+    "Recall@5": 0.8690476190476191,
+    "MRR@5": 0.7678571428571429,
+    "Missed queries (5)": [
       "eval_006",
       "eval_007",
-      "eval_008"
+      "eval_008",
+      "eval_017",
+      "eval_038"
     ]
   }
 }

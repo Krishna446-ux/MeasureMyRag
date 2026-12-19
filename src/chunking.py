@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from ingest import File, load_docs  # FIX: Imported load_docs for the test block at the bottom
 import re
+from config import INGESTION_PATH, SIMPLE_CHUNK_SIZE,SIMPLE_OVERLAP,MD_MAX_CHARS,MD_OVERLAP,MD_MIN_CHARS
 
 
 class Chunk(BaseModel):
@@ -15,7 +16,7 @@ class Chunk(BaseModel):
     strategy: str
 
 
-def chunk_simple(files: list[File], chunk_size: int = 500, overlap: int = 50) -> list[Chunk]:
+def chunk_simple(files: list[File], chunk_size: int = SIMPLE_CHUNK_SIZE, overlap: int = SIMPLE_OVERLAP) -> list[Chunk]:
     """
     Blindly slices the raw text every N characters, based on chunksize, regardless of senteneces,paragraph, markdown structure
     BaseLine strategy, Every strat we use later is supposed to be better then this
@@ -50,7 +51,7 @@ def chunk_simple(files: list[File], chunk_size: int = 500, overlap: int = 50) ->
     return chunks
 
 
-def chunk_markdown(files: list[File], max_chars: int = 1200, overlap: int = 150,min_chars:int=40) -> list[Chunk]:
+def chunk_markdown(files: list[File], max_chars: int = MD_MAX_CHARS, overlap: int = MD_OVERLAP,min_chars:int=MD_MIN_CHARS) -> list[Chunk]:
     """
     We are doing document aware splitting here. basically
     we lookout for ##(Heading 2) and ###(Heading 3) and split based on that knowledge, hence document aware
@@ -184,8 +185,7 @@ def chunk_markdown(files: list[File], max_chars: int = 1200, overlap: int = 150,
 
 # FIX: Added quick verification runner
 if __name__ == "__main__":
-    default_path = "/Users/krishnasinghparmar/Desktop/Project/MeasureMyRag/data/fastapi-master"
-    files = load_docs(default_path)
+    files = load_docs(INGESTION_PATH)
     simple_chunks = chunk_simple(files)
     md_chunks = chunk_markdown(files)
     print("Simple chunks:", len(simple_chunks))
@@ -194,7 +194,7 @@ if __name__ == "__main__":
         print("Sample MD chunk metadata:", md_chunks[0].model_dump(exclude={"content"}))
         print("Sample MD chunk content:\n", md_chunks[0].content[:300])
         
-CHUNKING={
-    "markdown_chunking":chunk_markdown,
-    "simple_chunking":chunk_markdown,
+CHUNKERS={
+    "markdown":chunk_markdown,
+    "simple":chunk_simple,
 }

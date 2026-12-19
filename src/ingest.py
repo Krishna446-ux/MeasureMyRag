@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from pathlib import Path
 import hashlib 
 import re
+from config import INGESTION_PATH
 class File(BaseModel):
     doc_id:str
     content:str
@@ -15,16 +16,16 @@ class File(BaseModel):
 
 # meta_dict = my_book.metadata.model_dump()
 
-default_path="/Users/krishnasinghparmar/Desktop/Project/MeasureMyRag/data/fastapi-master"
 
-def load_docs(path:str)->list[File]:
+
+def load_docs(path:Path)->list[File]:
     '''
     Input the address of where to look for files
     Outputs 
     for each .md file gives a dictionary containing the doc_id
     content and metadata about it
     '''
-    base_folder = Path(path)
+    base_folder = path
     docs_folder = base_folder / "docs/en/docs"  # FIX 1: Target only English docs, skip translations
     files=[]
     
@@ -125,7 +126,7 @@ def load_docs(path:str)->list[File]:
     
 
 if __name__=="__main__":
-    files=load_docs(default_path)
+    files=load_docs(INGESTION_PATH)
     print("Number of files found: ",len(files))
     if files:
         print("Sample metadata:", files[0].model_dump(exclude={"content"}))

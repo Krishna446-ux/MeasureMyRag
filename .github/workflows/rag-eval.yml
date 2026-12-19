@@ -1,0 +1,31 @@
+name: RAG Retrieval Eval
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  retrieval-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build missing indexes
+        working-directory: src
+        run: python3 -m build_index
+
+      - name: Run retrieval eval & check thresholds
+        working-directory: src
+        run: python3 ./run_retrieval_eval.py --force

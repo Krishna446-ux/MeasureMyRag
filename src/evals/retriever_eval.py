@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from config import GOLDEN_DATASET
 from retriever import RETRIEVERS,Retriever_Output,Retriever_Input
 
 top_k=10
@@ -42,11 +43,38 @@ def document_rr_k(
         document_mrr[query_id] = rr
     return document_mrr
     
+
+def retriever_data(retriever:str,top_k:int)->dict:
+    with open(GOLDEN_DATASET, "r", encoding="utf-8") as file:
+        dataset = json.load(file)
+        query_chunks={}
+        ground_truths={}
+        
+        for query in dataset:
+            input=Retriever_Input(query=query["question"],top_k=top_k)
+            retrieved_chunks=RETRIEVERS[retriever](input)
+            query_chunks[query["id"]]=retrieved_chunks
+            ground_truths[query["id"]]=[s["doc_id"] for s in query["expected_sources"]]
+            
+        document_recall=document_recall_k(query_chunks,ground_truths)
+        document_rr=document_rr_k(query_chunks,ground_truths)
+        mean_recall = sum(document_recall.values()) / len(document_recall)
+        mrr = sum(document_rr.values()) / len(document_rr)
+        print(f"{retriever} Retriever Data{retriever:<18} | Recall@{top_k}: {mean_recall:.4f} | MRR@{top_k}: {mrr:.4f}")
+        failed_ids = [qid for qid, score in document_recall.items() if score == 0.0]
+        print(f"Missed queries ({len(failed_ids)}): {failed_ids}")
+        return {
+            f"Recall@{top_k}":mean_recall,
+            f"MRR@{top_k}":mrr,
+            f"Missed queries ({len(failed_ids)})":failed_ids
+        }
+        
+    
 if __name__=="__main__":
     print(f"Top_k =>{top_k}")
     RESULTS_PATH=Path(__file__).resolve().parents[2]/"results"/f"retriever_eval.json"
     results={}
-    with open("../tests/fastapi_qa_dataset_paths.json", "r", encoding="utf-8") as file:
+    with open(GOLDEN_DATASET, "r", encoding="utf-8") as file:
         dataset = json.load(file)
         for retriever in RETRIEVERS:
             query_chunks={}

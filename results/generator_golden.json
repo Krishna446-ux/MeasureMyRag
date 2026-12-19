@@ -1,0 +1,1504 @@
+{
+  "summary": {
+    "retriever": "hybrid_markdown",
+    "top_k": 5,
+    "total_queries": 42,
+    "avg_context_relevance": 0.9524,
+    "avg_faithfulness": 0.9159,
+    "avg_answer_relevance": 0.9833
+  },
+  "results": {
+    "eval_001": {
+      "question": "What are the three components that determine whether two URLs have the same origin for CORS?",
+      "answer": "The three components that determine whether two URLs have the same origin for CORS are:\n\n1. Protocol (e.g., `http`, `https`)\n2. Domain (e.g., `localhost`, `myapp.com`)\n3. Port (e.g., `80`, `443`, `8-080`)\n\nThese components together form the origin. If any of these components differ, the origins are considered different.\n\nSources: docs/en/docs/tutorial/cors.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly lists protocol, domain, and port as the components that define an origin."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The three components that determine whether two URLs have the same origin for CORS are protocol, domain, and port.",
+          "supported": true,
+          "reason": "The chunk defines an origin as the combination of protocol, domain, and port."
+        },
+        {
+          "claim": "If any of these components differ, the origins are considered different.",
+          "supported": true,
+          "reason": "The chunk provides examples showing that different protocols or ports result in different origins."
+        }
+      ],
+      "answer_relevancy_reason": "The answer accurately identifies the three components of an origin as described in the provided text."
+    },
+    "eval_002": {
+      "question": "How can I implement a PATCH endpoint that changes only submitted fields and does not overwrite existing values with model defaults?",
+      "answer": "To implement a PATCH endpoint that changes only submitted fields and does not overwrite existing values with model defaults, follow these steps:\n\n1. Use a `PATCH` request (as recommended for partial updates).\n2. Retrieve the stored data from the database.\n3. Load the stored data into a Pydantic model.\n4. Generate a dictionary with only the fields that were set in the request by using `exclude_unset=True` in `.model_dump()`. This omits default values and only includes fields that were actually provided.\n5. Create a copy of the stored model using `.model_copy()` and pass the `update` parameter with the dictionary of updates (from step 4). This ensures only the provided fields are updated, without overwriting existing values.\n6. Convert the updated model to a JSON-serializable format using `jsonable_encoder`.\n7. Save the updated data back to the database.\n8. Return the updated model.\n\nThis technique ensures that only the fields explicitly sent in the request are updated, preserving existing values and avoiding overwrites with model defaults.\n\nSources: docs/en/docs/tutorial/body-updates.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk provides a step-by-step guide on how to implement partial updates using Pydantic's exclude_unset and model_copy methods, which directly answers the user's question."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "Use a PATCH request (as recommended for partial updates).",
+          "supported": true,
+          "reason": "The text explicitly mentions using PATCH for partial updates."
+        },
+        {
+          "claim": "Retrieve the stored data from the database.",
+          "supported": true,
+          "reason": "The text lists retrieving stored data as a step."
+        },
+        {
+          "claim": "Load the stored data into a Pydantic model.",
+          "supported": true,
+          "reason": "The text mentions putting stored data in a Pydantic model."
+        },
+        {
+          "claim": "Generate a dictionary with only the fields that were set in the request by using exclude_unset=True in .model_dump().",
+          "supported": true,
+          "reason": "The text explicitly describes using exclude_unset=True in .model_dump() to generate a dict with only set data."
+        },
+        {
+          "claim": "Create a copy of the stored model using .model_copy() and pass the update parameter with the dictionary of updates.",
+          "supported": true,
+          "reason": "The text describes using .model_copy(update=update_data) to apply partial updates."
+        },
+        {
+          "claim": "Convert the updated model to a JSON-serializable format using jsonable_encoder.",
+          "supported": true,
+          "reason": "The text mentions using jsonable_encoder to convert the model for storage."
+        },
+        {
+          "claim": "Save the updated data back to the database.",
+          "supported": true,
+          "reason": "The text lists saving the data to the DB as a step."
+        },
+        {
+          "claim": "Return the updated model.",
+          "supported": true,
+          "reason": "The text lists returning the updated model as a step."
+        }
+      ],
+      "answer_relevancy_reason": "The answer provides a clear, accurate, and complete step-by-step guide based on the provided context to solve the user's problem."
+    },
+    "eval_003": {
+      "question": "Why is /users/me being handled by my /users/{user_id} route instead of the current-user handler?",
+      "answer": "Because path operations are evaluated in order, if `/users/{user_id}` is defined before `/users/me`, the route `/users/{user_id}` will match `/users/me` as well, interpreting \"me\" as a parameter value for `user_id`. This causes `/users/me` to be handled by the `/users/{user_id}` route instead of the intended current-user handler.\n\nSources: docs/en/docs/tutorial/path-params.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains that path operations are evaluated in order and that defining /users/{user_id} before /users/me causes the former to match the latter."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "Path operations are evaluated in order.",
+          "supported": true,
+          "reason": "The text states that path operations are evaluated in order."
+        },
+        {
+          "claim": "If /users/{user_id} is defined before /users/me, the route /users/{user_id} will match /users/me.",
+          "supported": true,
+          "reason": "The text confirms that if /users/{user_id} is declared first, it will match /users/me."
+        },
+        {
+          "claim": "The route interprets 'me' as a parameter value for user_id.",
+          "supported": true,
+          "reason": "The text states the route thinks it is receiving a parameter user_id with a value of 'me'."
+        },
+        {
+          "claim": "This causes /users/me to be handled by the /users/{user_id} route instead of the intended current-user handler.",
+          "supported": true,
+          "reason": "The text explains that the first matching path operation is used, causing the conflict."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly explains the cause of the routing conflict based on the order of path operation evaluation described in the source."
+    },
+    "eval_004": {
+      "question": "If I declare skip=100 and limit=20 as query defaults and request /items/?skip=20, what values will my handler receive?",
+      "answer": "The handler will receive:\n\n- `skip=20`: because this value is explicitly provided in the URL query.\n- `limit=10`: because this is the default value declared in the function parameters, and no override is provided in the request.\n\nEven though the request includes `skip=20`, the `limit` parameter retains its default value of `10` since it was not specified in the query.\n\nSources: docs/en/docs/tutorial/query-params.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 0.5,
+        "answer_relevance": 0.8
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how query parameters work, including how default values are applied when only some parameters are provided in the URL."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The handler will receive skip=20.",
+          "supported": true,
+          "reason": "The chunk confirms that if skip=20 is provided in the URL, the function receives that value."
+        },
+        {
+          "claim": "The handler will receive limit=10.",
+          "supported": false,
+          "reason": "The user asked about a scenario where the default for limit is 20, but the chunk only discusses a scenario where the default is 10. The answer incorrectly assumes the default is 10 based on the chunk rather than the user's prompt."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly identifies the logic for how query parameters and defaults interact, but it fails to use the specific default values (limit=20) provided in the user's question, instead defaulting to the values found in the documentation example."
+    },
+    "eval_005": {
+      "question": "I'm building an order creation endpoint that accepts two Pydantic models, order and customer, along with an integer quantity. Currently, FastAPI expects quantity as a query parameter. How can I make all three part of the same JSON request body?",
+      "answer": "To make all three parts \u2014 the `order`, `customer`, and `quantity` \u2014 part of the same JSON request body in FastAPI, you can define them as Pydantic models in the path operation function and use the `Body` parameter to specify that each should be included in the JSON body.\n\nFastAPI will automatically recognize multiple Pydantic models in the function parameters and expect a JSON body where each model is nested under its parameter name. For example:\n\n```python\nfrom fastapi import FastAPI, Body\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Order(BaseModel):\n    order_id: int\n    items: list[str]\n\nclass Customer(BaseModel):\n    name: str\n    email: str\n\n@app.post(\"/order\")\ndef create_order(order: Order, customer: Customer, quantity: int = Body(...)):\n    return {\"order\": order, \"customer\": customer, \"quantity\": quantity}\n```\n\nIn this case, FastAPI will expect a JSON body like:\n\n```JSON\n{\n    \"order\": {\n        \"order_id\": 1,\n        \"items\": [\"item1\", \"item2\"]\n    },\n    \"customer\": {\n        \"name\": \"John Doe\",\n        \"email\": \"john@example.com\"\n    },\n    \"quantity\": 5\n}\n```\n\nThis structure ensures that all three components are part of the same JSON request body, and FastAPI handles the parsing, validation, and documentation automatically.\n\nSources: docs/en/docs/tutorial/body-multiple-params.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to include multiple Pydantic models in a request body and how to use the Body() parameter to include singular values like integers in the same body."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "To make order, customer, and quantity part of the same JSON request body, you can define them as parameters and use the Body parameter for the singular value.",
+          "supported": true,
+          "reason": "The chunk explicitly states that multiple Pydantic models are automatically treated as body parameters and that Body() can be used to include singular values in the body."
+        },
+        {
+          "claim": "FastAPI will automatically recognize multiple Pydantic models in the function parameters and expect a JSON body where each model is nested under its parameter name.",
+          "supported": true,
+          "reason": "The chunk confirms that FastAPI uses parameter names as keys in the body when multiple Pydantic models are present."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question by explaining the use of Pydantic models and the Body() parameter to consolidate multiple inputs into a single JSON request body."
+    },
+    "eval_006": {
+      "question": "I registered two GET endpoints at /products, one returning cached products and another returning fresh products from the database. The cached endpoint was declared first. Will declaring the database endpoint later override the cached endpoint?",
+      "answer": "No, declaring the database endpoint later will not override the cached endpoint. In FastAPI, path operations are evaluated in order, and if a path matches a previously declared endpoint, that endpoint is used. However, if two endpoints have the same path (e.g., both at `/products`), the first one declared will be used, and the second one will not be considered because the path already matches the first.\n\nSince both endpoints are at the same path (`/products`), the cached endpoint, declared first, will be used. The database endpoint, declared later, will not override it because FastAPI does not allow redefining a path operation \u2014 the first matching one is used.\n\nSources: docs/en/docs/tutorial/path-params.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly states that path operations are evaluated in order and that you cannot redefine a path operation, with the first one always being used."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "Declaring the database endpoint later will not override the cached endpoint.",
+          "supported": true,
+          "reason": "The chunk states that the first path operation declared will always be used."
+        },
+        {
+          "claim": "In FastAPI, path operations are evaluated in order.",
+          "supported": true,
+          "reason": "The chunk explicitly states that path operations are evaluated in order."
+        },
+        {
+          "claim": "If two endpoints have the same path, the first one declared will be used.",
+          "supported": true,
+          "reason": "The chunk states that the first one will always be used since the path matches first."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question by confirming that the first declared endpoint takes precedence and explaining why the second one will not override it."
+    },
+    "eval_007": {
+      "question": "I'm adding a profile picture upload endpoint to my FastAPI application. What additional package do I need to install, and why is it required?",
+      "answer": "You need to install the `python-multipart` package because uploaded files are sent as \"multipart/form-data\" in HTTP form data, and FastAPI requires this package to properly parse and handle such file uploads. Without it, FastAPI cannot read the file data from the request body.\n\nSources: docs/en/docs/tutorial/request-files.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly states that python-multipart is required for file uploads because files are sent as multipart/form-data."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You need to install the python-multipart package.",
+          "supported": true,
+          "reason": "The chunk states that to receive uploaded files, one must install python-multipart."
+        },
+        {
+          "claim": "Uploaded files are sent as multipart/form-data in HTTP form data.",
+          "supported": true,
+          "reason": "The chunk confirms that when a form includes files, it is encoded as multipart/form-data."
+        },
+        {
+          "claim": "FastAPI requires this package to properly parse and handle such file uploads.",
+          "supported": true,
+          "reason": "The chunk implies this by stating FastAPI needs it to read the files from the correct part of the body."
+        },
+        {
+          "claim": "Without it, FastAPI cannot read the file data from the request body.",
+          "supported": true,
+          "reason": "The chunk indicates that the package is necessary to receive uploaded files."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly identifies the required package and explains the technical reason for its necessity based on the provided context."
+    },
+    "eval_008": {
+      "question": "I'm migrating an existing payment API to FastAPI. My clients already send requests like {\"payment\": {\"amount\": 500, \"currency\": \"INR\"}}. My endpoint accepts a single Payment Pydantic model, but FastAPI expects the fields directly at the root of the JSON body. How can I preserve the existing request format without creating another Pydantic model?",
+      "answer": "You can preserve the existing request format by using the `Body` parameter with `embed=True` in FastAPI. This tells FastAPI to expect the JSON body with the model fields nested under a specified key (e.g., \"payment\") rather than at the root.\n\nFor your case, where clients send requests like `{\"payment\": {\"amount\": 500, \"currency\": \"INR\"}}`, you can define your endpoint like this:\n\n```python\npayment: Annotated[Payment, Body(embed=True)]\n```\n\nThis will make FastAPI expect a JSON body with the `payment` object nested under the `payment` key, matching your existing client request format.\n\nSources: docs/en/docs/tutorial/body-multiple-params.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use the Body(embed=True) parameter to nest a Pydantic model under a specific key in the JSON body, which directly answers the user's question."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You can preserve the existing request format by using the Body parameter with embed=True in FastAPI.",
+          "supported": true,
+          "reason": "The chunk explicitly states that using Body(embed=True) allows FastAPI to expect a JSON with a key containing the model contents."
+        },
+        {
+          "claim": "For your case, where clients send requests like {\"payment\": {\"amount\": 500, \"currency\": \"INR\"}}, you can define your endpoint like this: payment: Annotated[Payment, Body(embed=True)]",
+          "supported": true,
+          "reason": "The chunk provides the syntax for embedding a model, which the answer correctly applies to the user's specific field name 'payment'."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's problem by providing the correct FastAPI syntax to handle nested JSON structures without needing additional Pydantic models."
+    },
+    "eval_009": {
+      "question": "My endpoint returns a dictionary from a database query, so I annotated its return type as dict. However, I specified response_model=UserPublic in the route decorator. Will FastAPI use dict or UserPublic for response validation and API documentation?",
+      "answer": "FastAPI will use `UserPublic` for response validation and API documentation, even if the function return type is annotated as `dict`. This is because the `response_model` parameter takes priority over the return type annotation when both are specified.\n\nThe `response_model` is used to validate the returned data, generate the JSON schema for OpenAPI documentation, and serialize the response using Pydantic. It also limits and filters the output data to match the declared model structure, which is especially important for security and consistency.\n\nSince you have specified `response_model=UserPublic` in the route decorator, FastAPI will use this model for all these purposes, regardless of the actual return type (e.g., a dictionary from a database query).\n\nSources: docs/en/docs/tutorial/response-model.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains that response_model takes priority over return type annotations for validation and documentation."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "FastAPI will use UserPublic for response validation and API documentation, even if the function return type is annotated as dict.",
+          "supported": true,
+          "reason": "The text states that if both are declared, the response_model takes priority."
+        },
+        {
+          "claim": "The response_model parameter takes priority over the return type annotation when both are specified.",
+          "supported": true,
+          "reason": "The text explicitly states this under the 'response_model Priority' section."
+        },
+        {
+          "claim": "The response_model is used to validate the returned data, generate the JSON schema for OpenAPI documentation, and serialize the response using Pydantic.",
+          "supported": true,
+          "reason": "The text lists these as the functions of the response_model."
+        },
+        {
+          "claim": "It also limits and filters the output data to match the declared model structure.",
+          "supported": true,
+          "reason": "The text mentions that it will limit and filter the output data to what is defined in the return type/response model."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question by confirming that the response_model takes priority and explaining why."
+    },
+    "eval_010": {
+      "question": "I'm building a document upload endpoint using UploadFile. I need to log the original filename and MIME type, then pass the uploaded document to a third-party library that accepts a Python file-like object. Which attributes should I use?",
+      "answer": "You should use the following attributes from the `UploadFile` object:\n\n- `filename`: to get the original filename (e.g., `myimage.jpg`).\n- `content_type`: to get the MIME type (e.g., `image/jpeg`).\n- `file`: to get the actual Python file-like object that can be passed to third-party libraries.\n\nThese attributes are explicitly mentioned in the context and are suitable for your use case.\n\nSources: docs/en/docs/tutorial/request-files.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly lists the attributes 'filename', 'content_type', and 'file' of the 'UploadFile' class, which directly answers the user's question."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You should use the 'filename' attribute to get the original filename.",
+          "supported": true,
+          "reason": "The chunk states 'filename': A 'str' with the original file name that was uploaded."
+        },
+        {
+          "claim": "You should use the 'content_type' attribute to get the MIME type.",
+          "supported": true,
+          "reason": "The chunk states 'content_type': A 'str' with the content type (MIME type / media type)."
+        },
+        {
+          "claim": "You should use the 'file' attribute to get the actual Python file-like object that can be passed to third-party libraries.",
+          "supported": true,
+          "reason": "The chunk states 'file': A 'SpooledTemporaryFile' (a file-like object). This is the actual Python file object that you can pass directly to other functions or libraries."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly identifies the specific attributes required to log the filename and MIME type and to pass the file to a third-party library."
+    },
+    "eval_011": {
+      "question": "My React frontend runs at http://localhost:3000 and my FastAPI backend runs at http://localhost:8000. The frontend needs to send session cookies with GET and POST requests using the Content-Type header. How should I configure CORSMiddleware on the backend?",
+      "answer": "To allow the React frontend at `http://localhost:3000` to send session cookies with GET and POST requests using the `Content-Type` header, you must configure the `CORSMiddleware` in FastAPI to:\n\n- Allow the origin `http://localhost:3000`.\n- Enable credentials (to allow cookies).\n- Allow the `POST` and `GET` methods.\n- Allow the `Content-Type` header.\n\nSince credentials (like cookies) are involved, `allow_credentials` must be `True`, and **none** of `allow_origins`, `allow_methods`, or `allow_headers` can be set to `['*']`. They must be explicitly specified.\n\nThus, the configuration should be:\n\n```python\nfrom fastapi import CORS, FastAPI\n\napp = FastAPI()\n\n# Configure CORS middleware\napp.add_middleware(\n    CORS,\n    allow_origins=[\"http://localhost:3000\"],\n    allow_methods=[\"GET\", \"POST\"],\n    allow_headers=[\"Content-Type\"],\n    allow_credentials=True,\n)\n```\n\nThis setup ensures that:\n- The React frontend at `http://localhost:3000` can make requests.\n- Cookies (session data) are sent with requests.\n- The `Content-Type` header is allowed.\n- Both `GET` and `POST` requests are permitted.\n\nNote: Because `allow_credentials=True`, `allow_origins`, `allow_methods`, and `allow_headers` must be explicitly defined and not use `['*']`.\n\nSources: docs/en/docs/tutorial/cors.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk provides the necessary configuration parameters for CORSMiddleware, including how to handle credentials, origins, methods, and headers."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "To allow the React frontend at http://localhost:3000 to send session cookies with GET and POST requests using the Content-Type header, you must configure the CORSMiddleware in FastAPI to allow the origin http://localhost:3000, enable credentials, allow the POST and GET methods, and allow the Content-Type header.",
+          "supported": true,
+          "reason": "The chunk specifies that allow_credentials must be True for cookies, and origins, methods, and headers must be explicitly defined when credentials are enabled."
+        },
+        {
+          "claim": "Since credentials (like cookies) are involved, allow_credentials must be True, and none of allow_origins, allow_methods, or allow_headers can be set to ['*'].",
+          "supported": true,
+          "reason": "The chunk explicitly states that none of these can be set to ['*'] if allow_credentials is set to True."
+        }
+      ],
+      "answer_relevancy_reason": "The answer provides a clear, accurate, and complete configuration example that directly addresses the user's requirements while adhering to the security constraints mentioned in the context."
+    },
+    "eval_012": {
+      "question": "My Product response model defines stock: int = 0 and discount: float = 0.0. My endpoint returns Product(stock=0) with response_model_exclude_unset=True. Will both fields be excluded because their values equal their defaults?",
+      "answer": "No, both fields will not be excluded because their values equal their defaults. The `response_model_exclude_unset=True` parameter excludes fields that were not set (i.e., fields that have their default values and were not explicitly assigned during instantiation). However, if a field's value matches its default, and it was explicitly set (even if equal to the default), Pydantic considers it \"set\" and will include it in the response.\n\nIn your case, since `stock=0` and `discount=0.0` are default values and are explicitly assigned in the model, FastAPI (via Pydantic) will treat these as explicitly set values. Therefore, even though the values match the defaults, they will be included in the response because they were set.\n\nThe provided context states: \"FastAPI is smart enough (actually, Pydantic is smart enough) to realize that, even though [fields] have the same values as the defaults, they were set explicitly (instead of taken from the defaults). So, they will be included in the JSON response.\"\n\nThus, both fields will be included in the response.\n\nSources: docs/en/docs/tutorial/response-model.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how response_model_exclude_unset works and distinguishes between fields that are unset versus fields that are explicitly set to their default values."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The response_model_exclude_unset=True parameter excludes fields that were not set.",
+          "supported": true,
+          "reason": "The chunk states that with this parameter, default values won't be included, only values actually set."
+        },
+        {
+          "claim": "If a field's value matches its default, and it was explicitly set, Pydantic considers it set and will include it in the response.",
+          "supported": true,
+          "reason": "The chunk explicitly states that if fields have the same values as defaults but were set explicitly, they will be included in the response."
+        },
+        {
+          "claim": "Since stock=0 and discount=0.0 are explicitly assigned in the model, they will be included in the response.",
+          "supported": true,
+          "reason": "The chunk confirms that explicitly set values are included even if they match the defaults."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly explains the behavior of response_model_exclude_unset and directly addresses the user's scenario using the provided documentation."
+    },
+    "eval_013": {
+      "question": "I've configured CORSMiddleware with an explicit allowed frontend origin but haven't specified allow_methods or max_age. Which HTTP methods are allowed by default for cross-origin requests, and how long can the browser cache a successful CORS preflight response?",
+      "answer": "The default HTTP methods allowed for cross-origin requests are `['GET']`. If `allow_methods` is not specified, it defaults to `['GET']`.\n\nThe browser can cache a successful CORS preflight response for up to 600 seconds (10 minutes) by default, as the `max_age` parameter defaults to `600` seconds when not specified.\n\nSources: docs/en/docs/tutorial/cors.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk contains the default values for allow_methods and max_age in CORSMiddleware."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The default HTTP methods allowed for cross-origin requests are ['GET'].",
+          "supported": true,
+          "reason": "The chunk explicitly states that allow_methods defaults to ['GET']."
+        },
+        {
+          "claim": "The browser can cache a successful CORS preflight response for up to 600 seconds (10 minutes) by default.",
+          "supported": true,
+          "reason": "The chunk states that max_age defaults to 600."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses both parts of the user's question using the provided documentation."
+    },
+    "eval_014": {
+      "question": "My FastAPI endpoint uses a get_current_user dependency that calls an external authentication service. During one integration test, I want to return a fake authenticated user without calling the external service or modifying the endpoint implementation. How can I achieve this and restore the original behavior after the test?",
+      "answer": "To achieve returning a fake authenticated user without calling the external authentication service during integration testing, you can use the `app.dependency_overrides` attribute to override the `get_current_user` dependency with a mock function that returns a fake user. This mock will be used only during the test, and the original dependency behavior can be restored by resetting `app.dependency_overrides` after the test.\n\nHere\u2019s how:\n\n1. In your test function, set up the override:\n   ```python\n   def test_authenticated_user_with_mock():\n       # Define a mock user\n       mock_user = {\"id\": 1, \"name\": \"test_user\"}\n\n       # Override the get_current_user dependency\n       app.dependency_overrides[get_current_user] = lambda: mock_user\n\n       # Perform your test assertions\n       response = client.get(\"/protected-route\")\n       assert response.status_code == 200\n       assert response.json()[\"user\"] == mock_user\n   ```\n\n2. After the test, reset the overrides to restore the original behavior:\n   ```python\n   def test_authenticated_user_with_mock():\n       # ... test setup ...\n\n       # Reset the overrides after the test\n       app.dependency_overrides = {}\n   ```\n\nThis ensures that during the test, the external service is not called, and after the test, the original dependency behavior is restored.\n\nSources: docs/en/docs/advanced/testing-dependencies.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use app.dependency_overrides to replace dependencies during testing and how to reset them."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You can use the app.dependency_overrides attribute to override the get_current_user dependency with a mock function that returns a fake user.",
+          "supported": true,
+          "reason": "The chunk explicitly mentions using app.dependency_overrides to replace a dependency with a custom one for testing."
+        },
+        {
+          "claim": "The original dependency behavior can be restored by resetting app.dependency_overrides after the test.",
+          "supported": true,
+          "reason": "The chunk states that you can reset overrides by setting app.dependency_overrides to an empty dict."
+        }
+      ],
+      "answer_relevancy_reason": "The answer provides a clear, accurate, and complete explanation of how to use dependency overrides in FastAPI to solve the user's problem."
+    },
+    "eval_015": {
+      "question": "My Employee response model contains name, department, and salary fields. For a public endpoint, I use response_model_exclude={'salary'}. The actual JSON response does not contain salary, but Swagger UI still lists it in the response schema. Why does this happen, and how should I fix it?",
+      "answer": "The provided context does not contain enough information to answer this question. Specifically, it does not explain why Swagger UI still lists the salary field in the response schema despite using `response_model_exclude={'salary'}` or how to correctly fix this behavior.\n\nSources: docs/en/docs/tutorial/response-model.md",
+      "scores": {
+        "context_relevance": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": false,
+          "reason": "The chunk discusses the general use of the response_model parameter for validation and documentation but does not address the specific issue of response_model_exclude not updating the Swagger UI schema."
+        }
+      ],
+      "claim_verdicts": [],
+      "answer_relevancy_reason": "The answer correctly identifies that the provided context lacks the necessary information to explain the behavior of Swagger UI or provide a solution."
+    },
+    "eval_016": {
+      "question": "My order confirmation endpoint registers a notification task using BackgroundTasks, then returns a success response. If sending the notification takes five seconds, does the client have to wait for it to finish before receiving the HTTP response?",
+      "answer": "No, the client does not have to wait for the notification to finish before receiving the HTTP response. When a background task is used, FastAPI runs the task asynchronously after returning the response, allowing the client to receive the HTTP response immediately, even if the task takes several seconds to complete.\n\nSources: docs/en/docs/tutorial/background-tasks.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly states that background tasks are run after returning a response and that clients do not have to wait for slow operations like email notifications to complete."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The client does not have to wait for the notification to finish before receiving the HTTP response.",
+          "supported": true,
+          "reason": "The chunk states that background tasks are run after returning a response, so the client does not wait."
+        },
+        {
+          "claim": "FastAPI runs the task asynchronously after returning the response.",
+          "supported": true,
+          "reason": "The chunk confirms background tasks are run after returning a response."
+        },
+        {
+          "claim": "This allows the client to receive the HTTP response immediately, even if the task takes several seconds to complete.",
+          "supported": true,
+          "reason": "The chunk mentions that for slow operations like email notifications, you can return the response right away."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question by confirming the client does not wait and explaining why based on the provided documentation."
+    },
+    "eval_017": {
+      "question": "My FastAPI application opens a database session through a dependency. After several requests that raise exceptions, I notice that some database sessions remain open. How should I restructure my dependency so that the endpoint receives the session and cleanup happens even when an exception occurs?",
+      "answer": "Restructure your dependency to use `yield` and include a `try...finally` block to ensure the database session is properly closed even when an exception occurs. The `yield` statement allows you to define cleanup code that runs after the dependency is used, and the `finally` block guarantees that cleanup happens regardless of whether an exception was raised.\n\nFor example:\n\n```python\nfrom contextlib import asynccontextmanager\n\n@asynccontextmanager\nasync def get_db():\n    db = await get_db_connection()\n    try:\n        yield db\n    except Exception as e:\n        # Handle exception, e.g., log it\n        print(f\"Exception occurred: {e}\")\n        # Optionally, rollback or handle error\n        await db.rollback()\n    finally:\n        # Always close the session, even on exception\n        await db.close()\n```\n\nThis dependency will ensure that the database session is properly closed after use, whether the operation succeeds or fails.\n\nSources: docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use yield and try/finally blocks in FastAPI dependencies to ensure cleanup code runs even when exceptions occur."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "Restructure your dependency to use yield and include a try...finally block to ensure the database session is properly closed even when an exception occurs.",
+          "supported": true,
+          "reason": "The chunk explicitly mentions using yield and a finally block to ensure exit steps are executed regardless of exceptions."
+        },
+        {
+          "claim": "The yield statement allows you to define cleanup code that runs after the dependency is used.",
+          "supported": true,
+          "reason": "The chunk states that code following the yield statement is executed after the response."
+        },
+        {
+          "claim": "The finally block guarantees that cleanup happens regardless of whether an exception was raised.",
+          "supported": true,
+          "reason": "The chunk states that you can use finally to make sure exit steps are executed no matter if there was an exception or not."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's problem by explaining the use of yield and try/finally blocks in FastAPI dependencies and provides a clear code example."
+    },
+    "eval_018": {
+      "question": "My FastAPI endpoint has two dependencies, check_permission and audit_request, which both depend on fetch_user. The fetch_user function performs a database query. Will FastAPI execute that query twice during a single request by default? How can I make audit_request fetch a fresh result instead of reusing a cached one?",
+      "answer": "No, FastAPI will not execute the database query twice during a single request by default. If `fetch_user` is a shared dependency used by both `check_permission` and `audit_request`, FastAPI will call it only once per request and cache the result. This cached value will be reused by both dependencies.\n\nTo make `audit_request` fetch a fresh result instead of reusing the cached one, you can set `use_cache=False` when using `Depends` for the `fetch_user` dependency in `audit_request`.\n\nSources: docs/en/docs/tutorial/dependencies/sub-dependencies.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains that FastAPI caches dependencies called multiple times in a single request and provides the solution to disable caching using use_cache=False."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "FastAPI will not execute the database query twice during a single request by default.",
+          "supported": true,
+          "reason": "The chunk states that FastAPI calls a shared sub-dependency only once per request and saves the value in a cache."
+        },
+        {
+          "claim": "If fetch_user is a shared dependency, FastAPI will call it only once per request and cache the result.",
+          "supported": true,
+          "reason": "The chunk confirms that FastAPI knows to call common sub-dependencies only once per request."
+        },
+        {
+          "claim": "To make audit_request fetch a fresh result, you can set use_cache=False when using Depends for the fetch_user dependency.",
+          "supported": true,
+          "reason": "The chunk explicitly provides the use_cache=False parameter as the method to force a dependency to be called every time."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses both parts of the user's question using the provided documentation."
+    },
+    "eval_019": {
+      "question": "My frontend needs a machine-readable error code along with a human-readable error message when a payment fails. Can I raise an HTTPException with detail={'code': 'PAYMENT_FAILED', 'message': 'Insufficient balance'}, or does FastAPI require detail to be a string?",
+      "answer": "Yes, you can raise an `HTTPException` with a dictionary as the `detail` parameter, including a machine-readable error code and a human-readable message. FastAPI allows any JSON-able data (such as a dictionary) for the `detail` field, unlike Starlette's `HTTPException`, which only accepts strings.\n\nTherefore, you can use:\n```python\nraise HTTPException(detail={'code': 'PAYMENT_FAILED', 'message': 'Insufficient balance'})\n```\n\nThis will be automatically converted to JSON and sent to the client.\n\nSources: docs/en/docs/tutorial/handling-errors.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly states that FastAPI's HTTPException accepts any JSON-able data for the detail field, including dictionaries."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You can raise an HTTPException with a dictionary as the detail parameter.",
+          "supported": true,
+          "reason": "The chunk states that you can pass any value that can be converted to JSON as the parameter detail, including a dict."
+        },
+        {
+          "claim": "FastAPI allows any JSON-able data for the detail field, unlike Starlette's HTTPException, which only accepts strings.",
+          "supported": true,
+          "reason": "The chunk explicitly contrasts FastAPI's HTTPException with Starlette's regarding the detail field requirements."
+        },
+        {
+          "claim": "The provided code snippet will be automatically converted to JSON and sent to the client.",
+          "supported": true,
+          "reason": "The chunk states that these values are handled automatically by FastAPI and converted to JSON."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly confirms that the user's proposed approach is valid and explains why based on the provided documentation."
+    },
+    "eval_020": {
+      "question": "My FastAPI endpoint accepts a report generation request. Generating the report takes several seconds. I already have a synchronous function generate_report(user_id, format='pdf'). How can I schedule this function with user_id=42 and format='csv' so that the client receives an HTTP 202 response without waiting for report generation?",
+      "answer": "To schedule the `generate_report` function with `user_id=42` and `format='csv'` so that the client receives an HTTP 202 response without waiting for the report generation, you can use FastAPI's background tasks feature.\n\n1. Import `BackgroundTasks` and define it as a parameter in your path operation function.\n2. Create a background task function that calls `generate_report` with the provided arguments.\n3. Use `.add_task()` to schedule the task execution in the background.\n\nExample implementation:\n\n```python\nfrom fastapi import FastAPI, BackgroundTasks\n\napp = FastAPI()\n\ndef generate_report(user_id: int, format: str):\n    # Your existing synchronous function\n    # This will run in the background\n    pass\n\n@app.post(\"/generate-report\")\nasync def generate_report_endpoint(\n    user_id: int,\n    format: str,\n    background_tasks: BackgroundTasks\n):\n    # Schedule the report generation in the background\n    background_tasks.add_task(\n        generate_report,\n        user_id=user_id,\n        format=format\n    )\n    return {\"message\": \"Report generation accepted\", \"status_code\": 202}\n```\n\nThis ensures that the client receives an immediate HTTP 202 response (Accepted) without waiting for the report generation to complete. The actual report generation runs asynchronously in the background.\n\nSources: docs/en/docs/tutorial/background-tasks.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 0.75,
+        "answer_relevance": 0.8
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "Provides the exact mechanism (BackgroundTasks) and method (.add_task) required to solve the user's problem."
+        },
+        {
+          "chunk_id": 2,
+          "relevant": true,
+          "reason": "Explains how to set the HTTP status code to 202 using the status_code parameter in the path operation decorator."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You can use FastAPI's background tasks feature to schedule the function.",
+          "supported": true,
+          "reason": "Chunk 1 explicitly describes using BackgroundTasks for operations that should happen after returning a response."
+        },
+        {
+          "claim": "Import BackgroundTasks and define it as a parameter in your path operation function.",
+          "supported": true,
+          "reason": "Chunk 1 states to import BackgroundTasks and define a parameter in the path operation function with that type."
+        },
+        {
+          "claim": "Use .add_task() to schedule the task execution in the background.",
+          "supported": true,
+          "reason": "Chunk 1 explains using .add_task() to pass the task function and its arguments."
+        },
+        {
+          "claim": "The example implementation returns a 202 status code.",
+          "supported": false,
+          "reason": "The provided code returns a dictionary containing a status_code key, but does not use the status_code parameter in the decorator as described in Chunk 2 to actually set the HTTP response status code to 202."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly identifies the use of BackgroundTasks, but the provided code example fails to correctly set the HTTP status code to 202 because it puts the status code in the response body rather than using the decorator parameter."
+    },
+    "eval_021": {
+      "question": "I'm building a job application endpoint that accepts a resume as UploadFile and applicant information such as name and email through a Pydantic JSON Body model. Can I receive both in the same HTTP request using these declarations? If not, how should I restructure the endpoint and why?",
+      "answer": "No, you cannot receive both an `UploadFile` and a Pydantic JSON Body model in the same HTTP request using these declarations. This is because if you include `File` or `Form` parameters in a request, the request body is encoded as `multipart/form-data`, which is incompatible with `application/json` (the format used for JSON bodies). As stated in the context, \"you can't also declare `Body` fields that you expect to receive as JSON, as the request will have the body encoded using `multipart/form-data` instead of `application/json`.\"\n\nTo handle both a file upload and JSON data, you must restructure the endpoint to use form data with `Form` parameters for both the file and the applicant information (like name and email). This way, both the file and the JSON-like fields are sent as form data in a single request, and you can parse them accordingly.\n\nSources: docs/en/docs/tutorial/request-forms-and-files.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 0.6667,
+        "answer_relevance": 0.9
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains that you cannot mix File/Form parameters with JSON Body parameters due to HTTP protocol limitations regarding multipart/form-data."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You cannot receive both an UploadFile and a Pydantic JSON Body model in the same HTTP request.",
+          "supported": true,
+          "reason": "The chunk states that you cannot declare Body fields expected as JSON when using File or Form parameters."
+        },
+        {
+          "claim": "If you include File or Form parameters, the request body is encoded as multipart/form-data, which is incompatible with application/json.",
+          "supported": true,
+          "reason": "The chunk confirms the request will be encoded as multipart/form-data instead of application/json."
+        },
+        {
+          "claim": "To handle both a file upload and JSON data, you must restructure the endpoint to use form data with Form parameters for both the file and the applicant information.",
+          "supported": false,
+          "reason": "The provided chunk explains the limitation but does not explicitly provide the solution of using Form parameters for applicant information as the only way to handle the data."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly identifies the limitation and explains why it occurs, though the suggested solution is a common workaround rather than explicitly detailed in the provided text."
+    },
+    "eval_022": {
+      "question": "My frontend successfully logs in to a FastAPI application and receives an access token with the value abc123xyz. It now needs to fetch data from a protected endpoint that uses OAuth2 bearer authentication. Which HTTP header should it include, and what should its exact value be?",
+      "answer": "The frontend should include the `Authorization` HTTP header with the exact value `Bearer abc123xyz`.\n\nSources: docs/en/docs/tutorial/security/first-steps.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains that to authenticate with the API, the frontend must send an 'Authorization' header with the value 'Bearer ' plus the token."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The frontend should include the Authorization HTTP header with the exact value Bearer abc123xyz.",
+          "supported": true,
+          "reason": "The chunk states that the header should be 'Authorization' and the value should be 'Bearer ' plus the token, which in this case is 'abc123xyz'."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly identifies the correct header and constructs the exact value requested based on the provided token."
+    },
+    "eval_023": {
+      "question": "I'm using UploadFile inside a FastAPI endpoint declared with def instead of async def. How should I read the uploaded file contents without using await?",
+      "answer": "If you are inside a normal `def` path operation function (not `async def`), you can access the `UploadFile.file` directly and read its contents using the `.read()` method without `await`. For example:\n\n```Python\ncontents = myfile.file.read()\n```\n\nThis works because `myfile.file` is a file-like object (a `SpooledTemporaryFile`), and `.read()` is a regular method that does not require `await`.\n\nSources: docs/en/docs/tutorial/request-files.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains how to read file contents in a normal def function by accessing the file attribute directly."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "If you are inside a normal def path operation function, you can access the UploadFile.file directly and read its contents using the .read() method without await.",
+          "supported": true,
+          "reason": "The chunk states: 'If you are inside of a normal def path operation function, you can access the UploadFile.file directly, for example: contents = myfile.file.read()'."
+        },
+        {
+          "claim": "myfile.file is a file-like object (a SpooledTemporaryFile), and .read() is a regular method that does not require await.",
+          "supported": true,
+          "reason": "The chunk identifies the file attribute as a SpooledTemporaryFile and a file-like object, and contrasts it with the async methods that require await."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question by providing the correct syntax and explaining why it works based on the provided documentation."
+    },
+    "eval_024": {
+      "question": "My FastAPI middleware adds an X-Request-ID response header. My React frontend runs on a different origin and can successfully call the API, but JavaScript cannot access this header. I have already added X-Request-ID to allow_headers in CORSMiddleware. Why is this not working, and how should I fix it?",
+      "answer": "You have already added `X-Request-ID` to `allow_headers` in `CORSMiddleware`, but JavaScript cannot access the header because, by default, CORS does not expose custom headers to the browser unless explicitly specified.\n\nAccording to the context, to make a response header accessible to the browser (such as JavaScript in a frontend), you must include it in the `expose_headers` parameter of `CORSMiddleware`.\n\nThe header `X-Request-ID` is not exposed to the browser unless you explicitly add it to `expose_headers`.\n\n\u2705 **Fix**: Add `expose_headers` to your `CORSMiddleware` configuration to include `X-Request-ID`.\n\nExample:\n```python\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\", \"X-Request-ID\"],\n    expose_headers=[\"X-Request-ID\"],\n    allow_credentials=False,\n    max_age=3600,\n)\n```\n\nThis ensures that the browser (and JavaScript) can access the `X-Request-ID` header in the response.\n\nSources: docs/en/docs/tutorial/cors.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "This chunk explicitly explains that custom headers must be added to the 'expose_headers' parameter in CORS configuration to be visible to the browser."
+        },
+        {
+          "chunk_id": 2,
+          "relevant": true,
+          "reason": "This chunk defines the 'expose_headers' parameter and explains its role in making response headers accessible to the browser."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "CORS does not expose custom headers to the browser unless explicitly specified.",
+          "supported": true,
+          "reason": "Chunk 1 states that if you have custom headers you want a browser client to see, you need to add them to CORS configurations using 'expose_headers'."
+        },
+        {
+          "claim": "To make a response header accessible to the browser, you must include it in the 'expose_headers' parameter of CORSMiddleware.",
+          "supported": true,
+          "reason": "Chunk 1 and Chunk 2 both confirm that 'expose_headers' is the parameter used to indicate response headers that should be made accessible to the browser."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly identifies that 'expose_headers' is the missing configuration and provides a clear explanation and code example to resolve the issue."
+    },
+    "eval_025": {
+      "question": "I'm deploying a FastAPI application on an eight-core virtual machine using fastapi run main.py. Currently, the server runs as a single process. How can I configure it to run six worker processes, and why might this improve the application's ability to handle requests?",
+      "answer": "To configure your FastAPI application to run six worker processes on an eight-core virtual machine, you can use the `--workers` command-line option with either the `fastapi` or `uvicorn` command.\n\nFor example, using the `fastapi` command:\n```console\nfastapi run --workers 6 main.py\n```\n\nAlternatively, using the `uvicorn` command directly:\n```console\nuvicorn main:app --host 0.0.0.0 --port 8000 --workers 6\n```\n\nThis will start a parent process (the process manager) and six worker processes, each running independently. These worker processes can handle incoming HTTP requests concurrently, allowing the application to utilize the multiple CPU cores effectively.\n\nRunning multiple worker processes improves the application's ability to handle requests because each worker can process requests in parallel. This parallelism helps distribute the load across multiple cores, reducing response times and increasing the overall throughput of the application, especially under high traffic conditions.\n\nSources: docs/en/docs/deployment/server-workers.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use the --workers flag to start multiple processes and explains the benefit of process replication for utilizing multiple cores."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "To configure your FastAPI application to run six worker processes, you can use the --workers command-line option with either the fastapi or uvicorn command.",
+          "supported": true,
+          "reason": "The chunk explicitly mentions using the --workers option with both commands."
+        },
+        {
+          "claim": "This will start a parent process (the process manager) and six worker processes.",
+          "supported": true,
+          "reason": "The chunk explains that the parent process acts as a process manager and that the --workers flag starts the specified number of worker processes."
+        },
+        {
+          "claim": "Running multiple worker processes improves the application's ability to handle requests because each worker can process requests in parallel.",
+          "supported": true,
+          "reason": "The chunk states that replication allows taking advantage of multiple cores and handling more requests."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly identifies the command to use for six workers and explains the performance benefits of process replication as described in the source."
+    },
+    "eval_026": {
+      "question": "I want to implement centralized request logging in my FastAPI application without modifying individual endpoints. I need to log the request before the endpoint executes, log the response status code afterward, and add a custom X-Service-Name response header. How should I structure the middleware, and where should each operation occur relative to call_next?",
+      "answer": "To implement centralized request logging in a FastAPI application without modifying individual endpoints, you should create an HTTP middleware using the `@app.middleware(\"http\")` decorator. This middleware will execute before the endpoint is called (to log the request) and after the response is generated (to log the response status code and add a custom header).\n\nHere\u2019s how to structure it relative to `call_next`:\n\n1. **Before calling `call_next`**:\n   - Log the incoming request (e.g., method, path, headers, timestamp).\n   - This occurs before the request is processed by any endpoint.\n\n2. **After `call_next` returns the response**:\n   - Capture the response status code.\n   - Add a custom header `X-Service-Name` to the response.\n   - This occurs after the endpoint has executed and the response is generated.\n\nThe middleware function should be structured as follows:\n\n```python\n@app.middleware(\"http\")\nasync def logging_middleware(request: Request, call_next):\n    # Log request before endpoint execution\n    print(f\"Request: {request.method} {request.url.path} {request.headers}\")\n\n    # Process the request and get the response\n    response = await call_next(request)\n\n    # Log response status code after endpoint execution\n    print(f\"Response status: {response.status_code}\")\n\n    # Add custom header to response\n    response.headers[\"X-Service-Name\"] = \"your-service-name\"\n\n    return response\n```\n\nThis structure ensures that:\n- Request logging happens before any endpoint executes.\n- Response status logging happens after the endpoint completes.\n- The custom header is added to the response before it is returned.\n\nNote: The middleware runs for every request and response, making it ideal for centralized logging and header injection.\n\nSources: docs/en/docs/tutorial/middleware.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use @app.middleware('http') to intercept requests and responses, how to use call_next, and how to add custom headers and perform actions before and after the endpoint execution."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You should create an HTTP middleware using the @app.middleware('http') decorator.",
+          "supported": true,
+          "reason": "The chunk explicitly states that to create a middleware you use the decorator @app.middleware('http')."
+        },
+        {
+          "claim": "Middleware executes before the endpoint is called and after the response is generated.",
+          "supported": true,
+          "reason": "The chunk states middleware works with every request before it is processed by any path operation and with every response before returning it."
+        },
+        {
+          "claim": "You can log the request before calling call_next.",
+          "supported": true,
+          "reason": "The chunk explains that you can add code to be run with the request before any path operation receives it, which is done before call_next."
+        },
+        {
+          "claim": "You can capture the response status code and add a custom header after call_next returns the response.",
+          "supported": true,
+          "reason": "The chunk explains that call_next returns the response generated by the path operation, and you can then further modify the response before returning it."
+        }
+      ],
+      "answer_relevancy_reason": "The answer provides a clear, accurate, and complete explanation of how to implement the requested middleware structure using FastAPI's middleware pattern."
+    },
+    "eval_027": {
+      "question": "My FastAPI application has AuthenticationMiddleware and RequestLoggingMiddleware. I want the logging middleware to execute before authentication on incoming requests and after authentication on outgoing responses. In what order should I register these middlewares using app.add_middleware, and why?",
+      "answer": "To ensure the RequestLoggingMiddleware executes before authentication (on incoming requests) and after authentication (on outgoing responses), you must register the middlewares in the correct order based on the execution stack.\n\nAccording to the context:\n\n- The last middleware added is the *outermost* and runs first on the request path and last on the response path.\n- On the request path, the *outermost* middleware runs first.\n- On the response path, it runs last.\n\nTherefore, to have logging occur **before** authentication (on incoming requests), the logging middleware must be **outermost** (i.e., added last) on the request path. This ensures it runs first during the request.\n\nTo have logging occur **after** authentication (on outgoing responses), the logging middleware must still be the *outermost* on the response path, so it runs last during the response path.\n\nThus, the correct order is:\n\n1. Register the RequestLoggingMiddleware **last** (i.e., after AuthenticationMiddleware).\n\nThis ensures:\n- On incoming requests: RequestLoggingMiddleware runs first (before authentication).\n- On outgoing responses: RequestLoggingMiddleware runs last (after authentication).\n\nThis ordering satisfies the requirement because the logging middleware is the outermost, and thus executes first on the request and last on the response.\n\nSources: docs/en/docs/tutorial/middleware.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains the stacking behavior of FastAPI middleware, which is essential for determining the registration order."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The last middleware added is the outermost and runs first on the request path and last on the response path.",
+          "supported": true,
+          "reason": "The chunk explicitly states that the last middleware added is the outermost, runs first on the request path, and runs last on the response path."
+        },
+        {
+          "claim": "To have logging occur before authentication on incoming requests, the logging middleware must be added last.",
+          "supported": true,
+          "reason": "Since the last added middleware is the outermost and runs first on the request path, adding it last ensures it executes before the inner middleware."
+        },
+        {
+          "claim": "To have logging occur after authentication on outgoing responses, the logging middleware must be added last.",
+          "supported": true,
+          "reason": "Since the outermost middleware runs last on the response path, adding it last ensures it executes after the inner middleware."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly applies the middleware stacking logic described in the context to solve the user's specific ordering requirement."
+    },
+    "eval_028": {
+      "question": "My FastAPI application runs in a single worker process and has three endpoints that use a get_session dependency to obtain database sessions using yield. I want at most eight requests across these endpoints to hold sessions through this dependency simultaneously. How should I configure Depends, what happens when a ninth request arrives, and would declaring a separate Depends object in each endpoint achieve the same result?",
+      "answer": "To limit the number of simultaneous database sessions to at most eight requests across your endpoints, you should configure the `Depends` call with `max_concurrency=8` in a shared `Annotated` alias, such as:\n\n```python\nSessionDep = Annotated[Session, Depends(get_session, max_concurrency=8)]\n```\n\nThis configuration ensures that up to eight requests can hold sessions simultaneously. When a ninth request arrives, it will wait until one of the existing eight sessions is closed (i.e., the session is fully released), and during this wait, it does not consume a worker thread\u2014thus preserving concurrency and resource efficiency.\n\nBecause all endpoints use the same `SessionDep` alias, they share the same concurrency limit of eight. This means that the limit is applied across all endpoints, not per endpoint.\n\nDeclaring a separate `Depends(get_session, max_concurrency=8)` in each endpoint would **not** achieve the same result. Each such declaration would create an independent limit of eight, meaning that each endpoint would have its own pool of eight concurrent sessions. This would result in a total of up to 24 sessions (3 endpoints \u00d7 8) being held simultaneously, which exceeds the desired limit of eight.\n\nTherefore, to achieve the desired behavior of at most eight requests holding sessions simultaneously across all endpoints, you must reuse the same `Depends()` object with `max_concurrency=8`.\n\nSources: docs/en/docs/advanced/advanced-dependencies.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use max_concurrency in Depends, how to share limits across routes, and what happens when the limit is reached."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "To limit the number of simultaneous database sessions to at most eight requests across your endpoints, you should configure the Depends call with max_concurrency=8 in a shared Annotated alias.",
+          "supported": true,
+          "reason": "The chunk confirms that max_concurrency in Depends limits simultaneous requests and that reusing an Annotated alias shares the limit."
+        },
+        {
+          "claim": "When a ninth request arrives, it will wait until one of the existing eight sessions is closed, and during this wait, it does not consume a worker thread.",
+          "supported": true,
+          "reason": "The chunk explicitly states that if another request needs a session, it waits until one is closed and does not occupy a worker thread while waiting."
+        },
+        {
+          "claim": "Because all endpoints use the same SessionDep alias, they share the same concurrency limit of eight.",
+          "supported": true,
+          "reason": "The chunk states that all routes using the same Depends alias share the limit."
+        },
+        {
+          "claim": "Declaring a separate Depends(get_session, max_concurrency=8) in each endpoint would not achieve the same result; each would have its own limit of eight.",
+          "supported": true,
+          "reason": "The chunk explicitly warns that writing a new Depends object for each route creates an independent limit for each."
+        }
+      ],
+      "answer_relevancy_reason": "The answer accurately addresses all parts of the user's question using the provided documentation."
+    },
+    "eval_029": {
+      "question": "My FastAPI application creates a shared database connection pool using a startup event handler and closes it using a shutdown event handler. I want to migrate to the recommended lifespan API. How should I structure the initialization and cleanup logic? If I migrate only the initialization logic to lifespan and leave the existing shutdown event handler unchanged, will that handler still execute?",
+      "answer": "To migrate your FastAPI application's initialization and cleanup logic to the recommended lifespan API:\n\n- Replace the existing startup and shutdown event handlers with a single `lifespan` async context manager function.\n- Structure the initialization (e.g., creating a shared database connection pool) before the `yield` in the lifespan function.\n- Structure the cleanup (e.g., closing the database connection pool) after the `yield` in the lifespan function.\n- This ensures both startup and shutdown logic is handled within the same context, following the recommended pattern.\n\nIf you migrate only the initialization logic to the lifespan and leave the existing shutdown event handler unchanged, **the existing shutdown event handler will not execute**. This is because when you provide a `lifespan` parameter to the FastAPI app, the `startup` and `shutdown` event handlers are **no longer called**. The lifespan API replaces both, so only the logic inside the lifespan context manager is executed.\n\nSources: docs/en/docs/advanced/events.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use the lifespan API, how to structure initialization and cleanup, and explicitly states that providing a lifespan parameter causes startup and shutdown event handlers to no longer be called."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "Replace the existing startup and shutdown event handlers with a single lifespan async context manager function.",
+          "supported": true,
+          "reason": "The documentation recommends using the lifespan parameter and defines it as an async context manager."
+        },
+        {
+          "claim": "Structure the initialization before the yield in the lifespan function.",
+          "supported": true,
+          "reason": "The documentation states the code before the yield is executed before the application starts."
+        },
+        {
+          "claim": "Structure the cleanup after the yield in the lifespan function.",
+          "supported": true,
+          "reason": "The documentation states the code after the yield is executed after the application finishes handling requests."
+        },
+        {
+          "claim": "If you migrate only the initialization logic to the lifespan and leave the existing shutdown event handler unchanged, the existing shutdown event handler will not execute.",
+          "supported": true,
+          "reason": "The documentation explicitly warns that if a lifespan parameter is provided, startup and shutdown event handlers will no longer be called."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses both parts of the user's question by explaining the migration structure and clarifying the behavior of legacy event handlers when using the lifespan API."
+    },
+    "eval_030": {
+      "question": "My FastAPI application mounts a separate FastAPI sub-application at /admin. Both applications define their own lifespan functions. When I start the main application, will FastAPI automatically execute the mounted admin application's lifespan initialization and cleanup logic as well?",
+      "answer": "Yes, when a FastAPI application mounts a separate FastAPI sub-application using `app.mount()`, FastAPI will automatically execute the lifespan functions (both startup and shutdown) of the mounted sub-application, just as it would for the main application. This behavior is part of FastAPI's design to handle the full lifespan of all applications within a single instance, including nested or mounted sub-applications.\n\nThe lifespan events are executed for the entire application tree, including sub-applications, during the application's startup and shutdown phases.\n\nSources: docs/en/docs/advanced/events.md",
+      "scores": {
+        "context_relevance": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": false,
+          "reason": "The chunk explains the concept of lifespan events in general but does not contain information regarding the behavior of mounted sub-applications."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "When a FastAPI application mounts a separate FastAPI sub-application using app.mount(), FastAPI will automatically execute the lifespan functions of the mounted sub-application.",
+          "supported": false,
+          "reason": "The provided context does not contain information about the behavior of mounted sub-applications."
+        },
+        {
+          "claim": "This behavior is part of FastAPI's design to handle the full lifespan of all applications within a single instance.",
+          "supported": false,
+          "reason": "The provided context does not contain information about the behavior of mounted sub-applications."
+        },
+        {
+          "claim": "The lifespan events are executed for the entire application tree, including sub-applications, during the application's startup and shutdown phases.",
+          "supported": false,
+          "reason": "The provided context does not contain information about the behavior of mounted sub-applications."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question about whether mounted sub-applications execute their lifespan functions."
+    },
+    "eval_031": {
+      "question": "I'm migrating an API to FastAPI. My existing implementation manually parses JSON request bodies, converts field types, validates incoming data, and maintains request schemas for API documentation. If I define a Pydantic model called CreateOrder and declare an endpoint parameter as order: CreateOrder, which of these responsibilities will FastAPI handle automatically, and what happens when the incoming data is invalid?",
+      "answer": "FastAPI will automatically handle the following responsibilities when a parameter is declared as a Pydantic model (e.g., `order: CreateOrder`):\n\n- Read the body of the request as JSON.\n- Convert the corresponding types (if needed).\n- Validate the data.\n  - If the data is invalid, it will return a nice and clear error, indicating exactly where and what was the incorrect data.\n- Provide the received data in the parameter as the model instance (`order` in this case).\n- Generate JSON Schema definitions for the model, which are included in the OpenAPI schema and used for automatic API documentation.\n\nWhen incoming data is invalid, FastAPI returns a clear and detailed error message specifying the location and nature of the validation failure.\n\nSources: docs/en/docs/tutorial/body.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly lists all the responsibilities FastAPI handles when a Pydantic model is used as a parameter and describes the behavior when data is invalid."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "FastAPI will automatically read the body of the request as JSON.",
+          "supported": true,
+          "reason": "The chunk states that FastAPI will read the body of the request as JSON."
+        },
+        {
+          "claim": "FastAPI will convert the corresponding types (if needed).",
+          "supported": true,
+          "reason": "The chunk states that FastAPI will convert the corresponding types if needed."
+        },
+        {
+          "claim": "FastAPI will validate the data.",
+          "supported": true,
+          "reason": "The chunk states that FastAPI will validate the data."
+        },
+        {
+          "claim": "If the data is invalid, it will return a nice and clear error, indicating exactly where and what was the incorrect data.",
+          "supported": true,
+          "reason": "The chunk explicitly states this behavior for invalid data."
+        },
+        {
+          "claim": "FastAPI provides the received data in the parameter as the model instance.",
+          "supported": true,
+          "reason": "The chunk states that FastAPI will give you the received data in the parameter."
+        },
+        {
+          "claim": "FastAPI generates JSON Schema definitions for the model, which are included in the OpenAPI schema and used for automatic API documentation.",
+          "supported": true,
+          "reason": "The chunk confirms that FastAPI generates JSON Schema definitions and includes them in the OpenAPI schema for documentation UIs."
+        }
+      ],
+      "answer_relevancy_reason": "The answer accurately and comprehensively addresses both parts of the user's question using the provided context."
+    },
+    "eval_032": {
+      "question": "My FastAPI login endpoint declares response_model=UserPublic to exclude sensitive fields such as password_hash from the returned user object. I also need to set a session cookie. A colleague suggests returning a JSONResponse containing the complete user data and setting the cookie on it. Will FastAPI still apply UserPublic to filter the response? How can I set the cookie while preserving automatic response model filtering?",
+      "answer": "Yes, FastAPI will still apply the `response_model=UserPublic` to filter the response, even when setting a session cookie via a `Response` object. This is because FastAPI uses the temporary response object to extract cookies and headers, and then applies the `response_model` to the data you return. As long as you return a value that is compatible with the `response_model` (e.g., a dictionary or model instance), the filtering will occur before the final response is sent.\n\nWhen using a `Response` parameter in your path operation function, you can set cookies in that temporary response object, and FastAPI will still apply the `response_model` to the returned object. This ensures that sensitive fields like `password_hash` are excluded, while cookies are properly set.\n\nFor example:\n```python\nfrom fastapi import FastAPI, Response\nfrom fastapi.responses import JSONResponse\n\n@app.post(\"/login\")\ndef login(user: UserIn) -> Response:\n    user_data = get_user_data(user)\n    response = Response()\n    response.set_cookie(key=\"session\", value=user_data.id, httponly=True)\n    return JSONResponse(content=user_data, response_model=UserPublic)\n```\n\nThis approach ensures both cookie setting and automatic filtering by `response_model`.\n\nSources: docs/en/docs/advanced/response-cookies.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 0.75,
+        "answer_relevance": 0.8
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use a Response parameter to set cookies while still allowing FastAPI to apply the response_model, and warns against returning a Response directly if you want to rely on automatic filtering."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "FastAPI will still apply the response_model=UserPublic to filter the response, even when setting a session cookie via a Response object.",
+          "supported": true,
+          "reason": "The chunk states that if you declare a response_model, it will still be used to filter and convert the object you returned when using a Response parameter."
+        },
+        {
+          "claim": "FastAPI uses the temporary response object to extract cookies and headers, and then applies the response_model to the data you return.",
+          "supported": true,
+          "reason": "The chunk explicitly mentions that FastAPI uses the temporary response to extract cookies and headers and puts them in the final response that contains the value returned, filtered by the response_model."
+        },
+        {
+          "claim": "When using a Response parameter in your path operation function, you can set cookies in that temporary response object, and FastAPI will still apply the response_model to the returned object.",
+          "supported": true,
+          "reason": "This is directly supported by the text in the chunk."
+        },
+        {
+          "claim": "The provided code example ensures both cookie setting and automatic filtering by response_model.",
+          "supported": false,
+          "reason": "The code example provided in the answer is incorrect; it attempts to pass 'response_model' to a JSONResponse constructor, which is not how FastAPI works, and contradicts the advice in the chunk about returning a Response directly."
+        }
+      ],
+      "answer_relevancy_reason": "The answer correctly explains the mechanism for using a Response parameter to achieve the goal, but the provided code example is syntactically incorrect for FastAPI and contradicts the advice given in the text."
+    },
+    "eval_033": {
+      "question": "My FastAPI application initializes a database connection pool inside its lifespan function. The application works correctly when deployed, but my asynchronous integration tests using HTTPX AsyncClient fail because the connection pool has not been initialized. Why does this happen, and how can I ensure that the application's lifespan events execute during testing?",
+      "answer": "The issue occurs because the `AsyncClient` in FastAPI does not automatically trigger lifespan events (such as startup or shutdown events) that are defined in the application's lifespan functions. As a result, when your asynchronous integration tests use `HTTPX AsyncClient`, the database connection pool initialized in the lifespan function is not executed.\n\nTo ensure that the application's lifespan events execute during testing, you must use the `LifespanManager` from `florim_...asgi-lifespan` to manage the lifespan events in your tests. This ensures that the startup events (like initializing the database connection pool) are properly triggered during test execution.\n\nSources: docs/en/docs/advanced/async-tests.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains that AsyncClient does not trigger lifespan events and recommends using LifespanManager to resolve this."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The issue occurs because the AsyncClient in FastAPI does not automatically trigger lifespan events.",
+          "supported": true,
+          "reason": "The chunk states that if the application relies on lifespan events, the AsyncClient won't trigger them."
+        },
+        {
+          "claim": "To ensure that the application's lifespan events execute during testing, you must use the LifespanManager from florimondmanca/asgi-lifespan.",
+          "supported": true,
+          "reason": "The chunk explicitly recommends using LifespanManager from the specified library to ensure lifespan events are triggered."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses why the lifespan events are not triggered and provides the specific tool recommended in the context to fix the issue."
+    },
+    "eval_034": {
+      "question": "My FastAPI endpoint declares a response model called OrderResponse with three required fields: id, total, and status. The client sends a valid request, but due to a bug in my endpoint, the returned dictionary contains only id and total. Will FastAPI return this incomplete response to the client? Is this considered a client-side validation failure or a server-side error?",
+      "answer": "Yes, FastAPI will return an error response to the client rather than the incomplete dictionary. Because the response model declares required fields (id, total, and status), and the returned dictionary is missing the status field, FastAPI will validate the returned data. Since the data does not match the expected response model, FastAPI will treat this as a server-side error and return a server error (e.g., 500) instead of sending the incomplete data. This is because FastAPI enforces validation of the returned data and ensures that only the fields defined in the response model are included, thus preventing incorrect or incomplete responses.\n\nThis behavior is considered a server-side error because it arises from a bug in the endpoint's implementation (i.e., not returning the expected fields), not from invalid client input.\n\nSources: docs/en/docs/tutorial/response-model.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains that FastAPI validates the returned data against the response model and returns a server error if the data is invalid or missing fields."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "FastAPI will return an error response to the client rather than the incomplete dictionary.",
+          "supported": true,
+          "reason": "The chunk states that if data is invalid, FastAPI will return a server error instead of returning incorrect data."
+        },
+        {
+          "claim": "FastAPI will treat this as a server-side error and return a server error (e.g., 500) instead of sending the incomplete data.",
+          "supported": true,
+          "reason": "The chunk confirms that missing fields result in a server error because the app code is broken."
+        },
+        {
+          "claim": "This behavior is considered a server-side error because it arises from a bug in the endpoint's implementation.",
+          "supported": true,
+          "reason": "The chunk states that missing fields mean the app code is broken, which constitutes a server error."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses both parts of the user's question by confirming the error behavior and correctly identifying it as a server-side issue based on the provided documentation."
+    },
+    "eval_035": {
+      "question": "My FastAPI application has several endpoints that check whether a request's query parameter contains a particular keyword. The required keyword differs between endpoints. I want to reuse a single dependency class called KeywordChecker instead of writing separate dependency functions. How should I configure and register this dependency for each endpoint? Which method will FastAPI inspect and execute when resolving the dependency?",
+      "answer": "To configure and register the `KeywordChecker` dependency for each endpoint, you should:\n\n1. Define a class with a `__call__` method that takes the request's query parameter (e.g., `q`) and checks if it contains the specified keyword.\n2. Use `__init__` to parameterize the class with the keyword (e.g., `fixed_content`) that each endpoint requires.\n3. Create an instance of the class with the desired keyword.\n4. Use `Depends(checker)` in each endpoint, where `checker` is the instance of the class.\n\nWhen FastAPI resolves the dependency, it will inspect and execute the `__call__` method of the instance. This method is called with the query parameter (e.g., `q`) as an argument, and the result of this call is passed as a value to the path operation function.\n\nFor example:\n```python\nclass KeywordChecker:\n    def __init__(self, keyword: str):\n        self.keyword = keyword\n\n    def __call__(self, q: str):\n        return self.keyword in q\n```\n\nThen, in an endpoint:\n```python\n@router.get(\"/search\")\ndef search(q: str = Depends(KeywordChecker(\"bar\"))):\n    return {\"found\": True}\n```\n\nFastAPI will call `checker(q=\"somequery\")` when resolving the dependency.\n\nSources: docs/en/docs/advanced/advanced-dependencies.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use a class instance as a callable dependency in FastAPI, including using __init__ for parameterization and __call__ for execution."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "To configure and register the KeywordChecker dependency, you should define a class with a __call__ method, use __init__ to parameterize the keyword, create an instance, and use Depends(checker) in the endpoint.",
+          "supported": true,
+          "reason": "The chunk explicitly describes using __init__ for parameters, __call__ for the callable instance, and passing the instance to Depends."
+        },
+        {
+          "claim": "FastAPI inspects and executes the __call__ method of the instance when resolving the dependency.",
+          "supported": true,
+          "reason": "The chunk states that __call__ is what FastAPI uses to check for parameters and what will be called to pass a value."
+        },
+        {
+          "claim": "FastAPI calls the instance like checker(q='somequery') and passes the return value to the path operation function.",
+          "supported": true,
+          "reason": "The chunk explicitly provides this example of how FastAPI resolves the dependency."
+        }
+      ],
+      "answer_relevancy_reason": "The answer provides a clear, accurate, and complete explanation of how to implement parameterized dependencies using class instances and the __call__ method in FastAPI."
+    },
+    "eval_036": {
+      "question": "My FastAPI endpoint returns a JSONResponse directly. Its content is a Pydantic Order model containing UUID and datetime fields. Returning the model directly as the content causes a serialization error. How can I convert the model into JSON-compatible data using FastAPI's built-in utilities while continuing to return JSONResponse explicitly?",
+      "answer": "To convert a Pydantic model into JSON-compatible data when returning a `JSONResponse` directly in FastAPI, you should use the `jsonable_encoder` utility. This function converts the model's fields (such as `UUID` and `datetime`) into JSON-compatible types before passing them to the `JSONResponse`.\n\nSince FastAPI does not automatically serialize Pydantic models when returning a `JSONResponse` directly, you must manually convert the model to a dictionary using `jsonable_encoder` before including it in the response.\n\nExample:\n```python\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.responses import JSONResponse\nfrom pydantic import BaseModel\nfrom typing import Optional\nfrom datetime import datetime\nimport uuid\n\napp = FastAPI()\n\nclass Order(BaseModel):\n    id: uuid.UUID\n    created_at: datetime\n\n@app.get(\"/order\")\nasync def get_order():\n    order = Order(id=uuid.uuid4(), created_at=datetime.utcnow())\n    # Convert the Pydantic model to JSON-compatible data\n    encoded_order = jsonable_encoder(order)\n    return JSONResponse(content=encoded_order)\n```\n\nThis ensures that fields like `UUID` and `datetime` are properly serialized into JSON-compatible formats.\n\nSources: docs/en/docs/advanced/response-directly.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains that jsonable_encoder is used to convert Pydantic models to JSON-compatible types when returning a JSONResponse directly."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "To convert a Pydantic model into JSON-compatible data when returning a JSONResponse directly in FastAPI, you should use the jsonable_encoder utility.",
+          "supported": true,
+          "reason": "The chunk states that for cases where you return a JSONResponse directly, you can use the jsonable_encoder to convert data."
+        },
+        {
+          "claim": "This function converts the model's fields (such as UUID and datetime) into JSON-compatible types before passing them to the JSONResponse.",
+          "supported": true,
+          "reason": "The chunk mentions that jsonable_encoder converts data types like datetime and UUID to JSON-compatible types."
+        },
+        {
+          "claim": "Since FastAPI does not automatically serialize Pydantic models when returning a JSONResponse directly, you must manually convert the model to a dictionary using jsonable_encoder before including it in the response.",
+          "supported": true,
+          "reason": "The chunk confirms that FastAPI does not perform data conversion when a Response is returned directly and that the developer must ensure contents are ready."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's problem by identifying the correct utility (jsonable_encoder) and explaining why it is necessary when returning a JSONResponse directly."
+    },
+    "eval_037": {
+      "question": "I'm migrating my FastAPI application from a standalone virtual machine running four Uvicorn workers to a Kubernetes deployment. Kubernetes will manage replication across containers. Should I retain the four-worker configuration inside each container, or does FastAPI recommend a different process layout?",
+      "answer": "You should not retain the four-worker configuration inside each container when deploying to Kubernetes. FastAPI recommends running a single Uvicorn process per container when using Kubernetes, as Kubernetes manages replication across containers and handles process scaling and fault tolerance. Using multiple worker processes within a single container is unnecessary and can lead to inefficiencies in resource utilization and process management in a containerized environment.\n\nSources: docs/en/docs/deployment/server-workers.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 0.5,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly states that when running on Kubernetes, one should not use workers and instead run a single Uvicorn process per container."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You should not retain the four-worker configuration inside each container when deploying to Kubernetes.",
+          "supported": true,
+          "reason": "The text explicitly advises against using workers when running on Kubernetes."
+        },
+        {
+          "claim": "FastAPI recommends running a single Uvicorn process per container when using Kubernetes.",
+          "supported": true,
+          "reason": "The text states that when running on Kubernetes, you will probably not want to use workers and instead run a single Uvicorn process per container."
+        },
+        {
+          "claim": "Kubernetes manages replication across containers and handles process scaling and fault tolerance.",
+          "supported": false,
+          "reason": "While the text mentions Kubernetes is a distributed container management system, it does not explicitly detail that it handles process scaling and fault tolerance in this specific context."
+        },
+        {
+          "claim": "Using multiple worker processes within a single container is unnecessary and can lead to inefficiencies in resource utilization and process management in a containerized environment.",
+          "supported": false,
+          "reason": "The text suggests running a single process is preferred for Kubernetes, but it does not explicitly explain the technical reasons regarding resource utilization or process management inefficiencies."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question by advising against the multi-worker configuration and recommending a single-process approach for Kubernetes as per the provided documentation."
+    },
+    "eval_038": {
+      "question": "My team wants Swagger UI, ReDoc, and the OpenAPI schema available during development but disabled in production without changing the application code between deployments. How can I implement this using environment variables and FastAPI configuration? Would disabling these interfaces also prevent unauthorized users from accessing the API endpoints?",
+      "answer": "To implement Swagger UI, ReDoc, and the OpenAPI schema availability during development but disabled in production without changing application code, you can use environment variables and FastAPI settings as shown in the context.\n\nBy defining a setting (e.g., `openapi_url`) in a Pydantic model and using it when initializing the FastAPI app, you can conditionally expose or hide the OpenAPI schema and its UIs. For example, setting the environment variable `OPENAPI_URL` to an empty string (`\"\"`) in production will cause the endpoints like `/openapi.json`, `/docs`, and `/redoc` to return a `404 Not Found` error, effectively disabling access to the documentation interfaces.\n\nThis configuration can be applied at runtime via environment variables without modifying the application code, enabling environment-specific behavior across deployments.\n\nHowever, disabling these interfaces does **not** prevent unauthorized users from accessing your API endpoints. The actual API path operations remain accessible, and any security flaws in your code will still exist. Hiding documentation is not a form of actual security\u2014it only makes it harder to understand and debug, and it is considered a form of *security through obscurity*, which is not a reliable security practice.\n\nFor true API security, better practices such as implementing authentication (e.g., OAuth2, JWT), role-based permissions, input validation with Pydantic, and secure credential handling should be applied.\n\nSources: docs/en/docs/how-to/conditional-openapi.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk provides the exact method for conditionally disabling OpenAPI/docs using environment variables and explains that this does not provide actual security."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You can use environment variables and Pydantic settings to conditionally expose or hide the OpenAPI schema and its UIs in FastAPI.",
+          "supported": true,
+          "reason": "The chunk explicitly describes using Pydantic settings and environment variables to configure OpenAPI conditionally."
+        },
+        {
+          "claim": "Setting the environment variable OPENAPI_URL to an empty string will cause /openapi.json, /docs, and /redoc to return a 404 Not Found error.",
+          "supported": true,
+          "reason": "The chunk provides this exact example of setting the variable to an empty string and the resulting 404 behavior."
+        },
+        {
+          "claim": "Disabling these interfaces does not prevent unauthorized users from accessing your API endpoints.",
+          "supported": true,
+          "reason": "The chunk states that hiding documentation does not add extra security and path operations remain available."
+        },
+        {
+          "claim": "Hiding documentation is considered security through obscurity and is not a reliable security practice.",
+          "supported": true,
+          "reason": "The chunk explicitly mentions security through obscurity and advises using other methods for actual security."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses both parts of the user's question by explaining the implementation method and clarifying the security implications."
+    },
+    "eval_039": {
+      "question": "My FastAPI application has a database connection budget of 30 connections. Six connections must be reserved for other operations. I deploy the application with four worker processes, each running one event loop, and use a shared get_session dependency with max_concurrency=10. Does this configuration respect the available connection budget? What concurrency limit should I configure per worker, assuming each active dependency holds one connection?",
+      "answer": "The configuration does **not** respect the available connection budget.\n\nHere's why:\n\n- The application has a database connection budget of 30 connections.\n- Six connections are reserved for other operations, leaving 24 connections available for the FastAPI application.\n- The application uses four worker processes, each running one event loop.\n- The shared `get_session` dependency has `max_concurrency=10`, meaning up to 10 requests can have a database session open at the same time **per event loop**.\n- Since each worker runs its own event loop, and the limit is per event loop, the total concurrent database sessions across all workers is:\n  4 workers \u00d7 10 = **40 concurrent sessions**.\n\nThis exceeds the available connection budget of 24 connections (after reserving 6), and thus violates the connection budget.\n\nAdditionally, the question asks: *What concurrency limit should I configure per worker, assuming each active dependency holds one connection?*\n\nTo respect the 24 available connections:\n- Total available connections = 24\n- Number of workers = 4\n- Therefore, the concurrency limit per worker should be: 24 \u00f7 4 = **6**\n\nSo, the concurrency limit per worker should be **6**.\n\nSources: docs/en/docs/advanced/advanced-dependencies.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 0.5,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how max_concurrency works per event loop/worker and advises on how to calculate limits based on available database connections."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The application has a database connection budget of 30 connections.",
+          "supported": false,
+          "reason": "This is a premise provided in the user question, not a fact stated in the retrieved chunk."
+        },
+        {
+          "claim": "Six connections are reserved for other operations, leaving 24 connections available for the FastAPI application.",
+          "supported": false,
+          "reason": "This is a calculation based on the user's premise, not stated in the chunk."
+        },
+        {
+          "claim": "The application uses four worker processes, each running one event loop.",
+          "supported": false,
+          "reason": "This is a premise provided in the user question, not a fact stated in the retrieved chunk."
+        },
+        {
+          "claim": "The shared get_session dependency has max_concurrency=10, meaning up to 10 requests can have a database session open at the same time per event loop.",
+          "supported": true,
+          "reason": "The chunk confirms that max_concurrency limits the number of sessions per event loop."
+        },
+        {
+          "claim": "Since each worker runs its own event loop, and the limit is per event loop, the total concurrent database sessions across all workers is 40.",
+          "supported": true,
+          "reason": "The chunk states that limits are separate for each event loop and each worker process has its own limit."
+        },
+        {
+          "claim": "The concurrency limit per worker should be 6.",
+          "supported": true,
+          "reason": "The chunk advises choosing a limit that fits the number of database connections available, and the math follows from the provided constraints."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses both parts of the user's question by calculating the total potential connections and providing the correct concurrency limit per worker."
+    },
+    "eval_040": {
+      "question": "My FastAPI application runs behind an Nginx reverse proxy that terminates HTTPS and forwards requests over HTTP. The proxy sends forwarded headers, but FastAPI generates redirects using an internal HTTP URL instead of the public HTTPS URL. Why might the server ignore these headers, and how can I configure FastAPI CLI to trust them? Under what conditions is it appropriate to trust all incoming IP addresses?",
+      "answer": "The server ignores forwarded headers by default for security reasons because it does not trust incoming requests from unverified sources. FastAPI CLI does not have a configuration option to \"trust all incoming IP addresses\" in the sense of blindly trusting any IP\u2014instead, it uses the `--forwarded-allow-ips` CLI option to specify which IP addresses are trusted to send forwarded headers. When set to `--forwarded-allow-ips=\"*\"` , FastAPI will trust all incoming IPs, meaning it will accept and use the forwarded headers (like X-Forwarded-Proto) from any source, which is appropriate only when the server is behind a trusted proxy that only communicates with the application.\n\nHowever, trusting all incoming IPs is only appropriate in environments where the proxy is fully trusted and only the proxy forwards requests to the server\u2014no other clients or misbehaving services can reach the server directly. In such cases, the server can safely interpret the forwarded headers to determine the original public URL, including HTTPS, for proper redirects.\n\nTo configure FastAPI CLI to trust forwarded headers, use:\n\n```console\n$ uv run fastapi run --forwarded-allow-ips=\"*\"\n```\n\nThis enables FastAPI to interpret headers such as X-Forwarded-Proto and use them to generate redirects with the correct public HTTPS URL (e.g., `https://mysuperapp.com/items/`), instead of using an internal HTTP URL like `http://localhost:8000/`.\n\nThe provided context does not mention any configuration for the FastAPI CLI to trust all incoming IP addresses beyond the `--forwarded-allow-ips=\"*\"` option, nor does it discuss conditions under which such trust is appropriate beyond being behind a trusted proxy.\n\nSources: docs/en/docs/advanced/behind-a-proxy.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains why headers are ignored, how to use --forwarded-allow-ips, and the conditions for using it."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The server ignores forwarded headers by default for security reasons because it does not trust incoming requests from unverified sources.",
+          "supported": true,
+          "reason": "The text states that for security, the server won't interpret headers because it doesn't know it is behind a trusted proxy."
+        },
+        {
+          "claim": "FastAPI CLI uses the --forwarded-allow-ips CLI option to specify which IP addresses are trusted to send forwarded headers.",
+          "supported": true,
+          "reason": "The text explicitly mentions this CLI option for trusting IPs to read forwarded headers."
+        },
+        {
+          "claim": "When set to --forwarded-allow-ips=\"*\" , FastAPI will trust all incoming IPs.",
+          "supported": true,
+          "reason": "The text states that setting it to \"*\" would trust all incoming IPs."
+        },
+        {
+          "claim": "Trusting all incoming IPs is appropriate when the server is behind a trusted proxy that only communicates with the application.",
+          "supported": true,
+          "reason": "The text mentions that if the server is behind a trusted proxy and only the proxy talks to it, this configuration is acceptable."
+        },
+        {
+          "claim": "Using --forwarded-allow-ips=\"*\" enables FastAPI to interpret headers such as X-Forwarded-Proto and use them to generate correct public HTTPS URLs for redirects.",
+          "supported": true,
+          "reason": "The text explains that setting this option allows the server to interpret headers and fix redirect issues."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses all parts of the user's question using the provided context."
+    },
+    "eval_041": {
+      "question": "My FastAPI application defines an endpoint at /orders. A reverse proxy exposes the application under /api/v2 and strips this prefix before forwarding requests to FastAPI. The endpoint works at /api/v2/orders, but Swagger UI attempts to fetch the OpenAPI schema from /openapi.json instead of /api/v2/openapi.json. How can I fix this using FastAPI CLI without modifying my existing route definitions?",
+      "answer": "To fix the issue where Swagger UI attempts to fetch the OpenAPI schema from `/openapi.json` instead of `/api/v2/openapi.json`, you can use the `--root-path` option in the FastAPI CLI.\n\nBy setting `--root-path /api/v2`, FastAPI will automatically include this path in the OpenAPI schema under the `servers` section, ensuring that the Swagger UI fetches the schema from `/api/v2/openapi.json` instead of the root path.\n\nThis configuration does not require modifying your existing route definitions and works directly with the FastAPI CLI.\n\nExample command:\n```console\n$ uv run fastapi run main.py --forwarded-allow-ips=\"*\" --root-path /api/v2\n```\n\nThis will make the OpenAPI schema correctly reference the path `/api/v2` in the `servers` field, and the Swagger UI will then correctly load the schema at `/api/v2/openapi.json`.\n\nSources: docs/en/docs/advanced/behind-a-proxy.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explains how to use the --root-path CLI option to handle reverse proxies that strip path prefixes, which directly addresses the user's problem."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "You can use the --root-path option in the FastAPI CLI to fix the Swagger UI schema fetching issue.",
+          "supported": true,
+          "reason": "The chunk explicitly states that the --root-path command line option is used for this specific use case."
+        },
+        {
+          "claim": "Setting --root-path /api/v2 ensures that the Swagger UI fetches the schema from /api/v2/openapi.json.",
+          "supported": true,
+          "reason": "The chunk explains that the root_path is used to declare the API server location and ensures the frontend fetches the schema correctly."
+        },
+        {
+          "claim": "This configuration does not require modifying existing route definitions.",
+          "supported": true,
+          "reason": "The chunk mentions that the application remains convinced it is being served at its original path, so no code updates are needed."
+        },
+        {
+          "claim": "The example command provided is: uv run fastapi run main.py --forwarded-allow-ips=\"*\" --root-path /api/v2",
+          "supported": true,
+          "reason": "The chunk provides an example command using the --root-path flag."
+        }
+      ],
+      "answer_relevancy_reason": "The answer directly addresses the user's question by providing the correct CLI command and explaining how the --root-path option resolves the issue."
+    },
+    "eval_042": {
+      "question": "My FastAPI application uses a shared Depends(get_session, max_concurrency=1, use_cache=False) object. The get_session dependency yields a database session and closes it during request cleanup. An endpoint requires this dependency twice because it needs two independent sessions. Even when there are no other incoming requests, the request never completes. Why does this happen, and what is the minimum concurrency limit needed to avoid this specific deadlock for a single request?",
+      "answer": "The issue occurs because the dependency `get_session` is configured with `max_concurrency=1`, meaning only one session can be active at a time. When the endpoint uses this dependency twice within the same request, the first call acquires a session, and the second call must wait for that session to close. However, the session is not released until the entire request completes. Thus, the second call is blocked indefinitely, waiting for a session that will only be freed at the end of the request \u2014 creating a deadlock.\n\nThis deadlock happens because FastAPI applies each dependency's limit independently and does not reserve multiple resources for a single request. Since the session is held across both calls, and the first call cannot release the session until the request ends, the second call is effectively waiting for a resource that is not yet available.\n\nTo avoid this specific deadlock for a single request, the minimum concurrency limit needed is **2**. With `max_concurrency=2`, two sessions can be active simultaneously. This allows the first call to acquire a session and the second call to acquire a separate session without waiting, thus avoiding the deadlock.\n\nSources: docs/en/docs/advanced/advanced-dependencies.md",
+      "scores": {
+        "context_relevance": 1.0,
+        "faithfulness": 0.8,
+        "answer_relevance": 1.0
+      },
+      "chunk_verdicts": [
+        {
+          "chunk_id": 1,
+          "relevant": true,
+          "reason": "The chunk explicitly explains the deadlock scenario where a dependency with max_concurrency=1 is used twice in the same request and provides the reasoning for why it occurs."
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "claim": "The issue occurs because the dependency get_session is configured with max_concurrency=1, meaning only one session can be active at a time.",
+          "supported": true,
+          "reason": "The chunk states that a shared Depends(get_session, max_concurrency=1) used twice in the same request causes the second call to wait for the first to close."
+        },
+        {
+          "claim": "When the endpoint uses this dependency twice within the same request, the first call acquires a session, and the second call must wait for that session to close.",
+          "supported": true,
+          "reason": "The chunk explicitly describes this exact scenario."
+        },
+        {
+          "claim": "The session is not released until the entire request completes.",
+          "supported": true,
+          "reason": "The chunk states the first session can't close until the request finishes."
+        },
+        {
+          "claim": "FastAPI applies each dependency's limit independently and does not reserve multiple resources for a single request.",
+          "supported": true,
+          "reason": "The chunk states that FastAPI applies each limit separately and doesn't reserve all resources in advance."
+        },
+        {
+          "claim": "To avoid this specific deadlock for a single request, the minimum concurrency limit needed is 2.",
+          "supported": false,
+          "reason": "The chunk explains why the deadlock happens but does not explicitly state that 2 is the minimum required value, although it is logically implied."
+        }
+      ],
+      "answer_relevancy_reason": "The answer accurately explains the cause of the deadlock based on the provided text and correctly identifies the minimum concurrency needed to resolve it."
+    }
+  }
+}

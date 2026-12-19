@@ -1,0 +1,65 @@
+{
+  "config": {
+    "model": "gemini-3.1-flash-lite",
+    "provider": "google-gemini",
+    "retriever": "hybrid_markdown",
+    "top_k": 5,
+    "num_cases": 2,
+    "run_async": true,
+    "max_concurrent": 1,
+    "throttle_value": 12.0,
+    "use_cache": true,
+    "max_context_chars": 1800
+  },
+  "summary": {
+    "Faithfulness": {
+      "mean_score": 1.0,
+      "num_scored_cases": 2,
+      "num_error_cases": 0
+    },
+    "Answer Relevancy": {
+      "mean_score": 0.8786,
+      "num_scored_cases": 2,
+      "num_error_cases": 0
+    },
+    "Contextual Relevancy": {
+      "mean_score": 0.4825,
+      "num_scored_cases": 2,
+      "num_error_cases": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "eval_001",
+      "question": "What are the three components that determine whether two URLs have the same origin for CORS?",
+      "answer": "The three components that determine whether two URLs have the same origin for CORS are:\n\n1. Protocol (e.g., http, https)  \n2. Domain (e.g., localhost, myapp.com)  \n3. Port (e.g., 80, 443, 8080)\n\nThese components together form the origin. If two URLs differ in any of these three components, they are considered different origins.\n\nSources:  \ndocs/en/docs/tutorial/cors.md",
+      "cited_sources": [
+        "docs/en/docs/tutorial/cors.md"
+      ],
+      "context_chunk_ids": [
+        "1b46ab9d53508467_markdown_6",
+        "1b46ab9d53508467_markdown_0",
+        "1b46ab9d53508467_markdown_8",
+        "1b46ab9d53508467_markdown_1",
+        "1b46ab9d53508467_markdown_7"
+      ]
+    },
+    {
+      "id": "eval_002",
+      "question": "How can I implement a PATCH endpoint that changes only submitted fields and does not overwrite existing values with model defaults?",
+      "answer": "To implement a PATCH endpoint that changes only submitted fields and does not overwrite existing values with model defaults, follow these steps:\n\n1. Use the `PATCH` HTTP method to send partial updates (as `PATCH` is intended for partial updates).\n2. Retrieve the stored data and place it in a Pydantic model.\n3. Generate a dictionary from the input model using `exclude_unset=True` to include only the fields that were explicitly set by the user, excluding those with default values.\n4. Create a copy of the stored model and update its attributes using the `update` parameter with the input data (from the `exclude_unset` dictionary).\n5. Convert the updated model to a JSON-serializable format using `jsonable_encoder` (or `.model_dump()` with proper type conversion).\n6. Save the updated data to your database.\n7. Return the updated model (with default values excluded in the response) using `response_model_exclude_unset=True` in the path operation decorator to ensure only set values are returned.\n\nThis approach ensures that only the fields explicitly provided in the request are updated, and existing values (including those with defaults) are preserved.\n\nSources:  \ndocs/en/docs/tutorial/body-updates.md",
+      "cited_sources": [
+        "docs/en/docs/tutorial/body-updates.md",
+        "docs/en/docs/release-notes.md",
+        "docs/en/docs/tutorial/response-model.md"
+      ],
+      "context_chunk_ids": [
+        "d1f5468cb09e4f85_markdown_5",
+        "d1f5468cb09e4f85_markdown_6",
+        "7c3e4ee241062972_markdown_66",
+        "370651ad61c86cb3_markdown_18",
+        "d1f5468cb09e4f85_markdown_2"
+      ]
+    }
+  ]
+}

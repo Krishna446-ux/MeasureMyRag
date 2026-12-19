@@ -193,3 +193,8 @@ if __name__ == "__main__":
     if md_chunks:
         print("Sample MD chunk metadata:", md_chunks[0].model_dump(exclude={"content"}))
         print("Sample MD chunk content:\n", md_chunks[0].content[:300])
+        
+CHUNKING={
+    "markdown_chunking":chunk_markdown,
+    "simple_chunking":chunk_markdown,
+}

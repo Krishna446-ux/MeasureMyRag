@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from vector_store import search_vector
 from bm25_store import search_bm25
+from chunking import CHUNKING
 #Later Planning to add Hieharchial chunking as a strategy
 
 #Each function will take input 

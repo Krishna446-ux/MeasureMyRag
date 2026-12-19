@@ -1,0 +1,11 @@
+name: CI Integration
+
+on: push
+
+jobs:
+  say-hi:
+    runs: ubuntu-latest
+    steps:
+      - name: Print a message
+        run: echo "CI is running!"
+      

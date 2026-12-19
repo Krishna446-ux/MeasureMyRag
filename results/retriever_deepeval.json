@@ -1,0 +1,38 @@
+{
+  "config": {
+    "model": "gemini-3.1-flash-lite",
+    "provider": "google-gemini",
+    "top_k": 5,
+    "num_cases": 15,
+    "run_async": true,
+    "max_concurrent": 1,
+    "throttle_value": 20.0,
+    "use_cache": true
+  },
+  "retrievers": {
+    "vector_simple": {
+      "Contextual Recall": {
+        "mean_score": 0.6389,
+        "num_scored_cases": 15,
+        "num_error_cases": 0
+      },
+      "Contextual Precision": {
+        "mean_score": 0.5637,
+        "num_scored_cases": 15,
+        "num_error_cases": 0
+      }
+    },
+    "hybrid_markdown": {
+      "Contextual Recall": {
+        "mean_score": 0.7278,
+        "num_scored_cases": 15,
+        "num_error_cases": 0
+      },
+      "Contextual Precision": {
+        "mean_score": 0.6493,
+        "num_scored_cases": 15,
+        "num_error_cases": 0
+      }
+    }
+  }
+}

@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 data/
 EOF
+GeminiKey.txt
+.env

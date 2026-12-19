@@ -2,9 +2,9 @@ name: RAG Retrieval Eval
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   retrieval-gate:
@@ -17,15 +17,19 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: src/requirements.txt
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r src/requirements.txt
 
       - name: Build missing indexes
         working-directory: src
-        run: python3 -m build_index
+        run: python -m build_index
 
       - name: Run retrieval eval & check thresholds
         working-directory: src
-        run: python3 ./run_retrieval_eval.py --force
+        run: python run_retrieval_eval.py --force

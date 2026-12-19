@@ -36,10 +36,15 @@ if __name__=="__main__":
     RETRIEVER_EVAL_PATH.write_text(json.dumps(eval_data, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved Data at {RETRIEVER_EVAL_PATH}")
     
-    if eval_data[TARGET_RETRIEVER][f"Recall@{args.top_k}"]>=MIN_RECALL_5 and eval_data[TARGET_RETRIEVER][f"MRR@{args.top_k}"]>=MIN_MRR_5:
-        print(f"PASS: {TARGET_RETRIEVER} Recall={eval_data[TARGET_RETRIEVER][f"Recall@{args.top_k}"]:.4f}, MRR={eval_data[TARGET_RETRIEVER][f"MRR@{args.top_k}"]:.4f}")
+    recall_key = f"Recall@{args.top_k}"
+    mrr_key = f"MRR@{args.top_k}"
+    recall = eval_data[TARGET_RETRIEVER][recall_key]
+    mrr = eval_data[TARGET_RETRIEVER][mrr_key]
+
+    if recall >= MIN_RECALL_5 and mrr >= MIN_MRR_5:
+        print(f"PASS: {TARGET_RETRIEVER} Recall={recall:.4f}, MRR={mrr:.4f}")
     else:
-        print(f"FAIL: {TARGET_RETRIEVER} Recall={eval_data[TARGET_RETRIEVER][f"Recall@{args.top_k}"]:.4f}, MRR={eval_data[TARGET_RETRIEVER][f"MRR@{args.top_k}"]:.4f}")
+        print(f"FAIL: {TARGET_RETRIEVER} Recall={recall:.4f}, MRR={mrr:.4f}")
         sys.exit(1)
             
                 

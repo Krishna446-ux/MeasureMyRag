@@ -110,6 +110,8 @@ def collections_exists(name:str)->bool:
         return True
     except Exception as e:
         return False
+    
+
 def get_collection(name:str)->chromadb.Collection:
     return client.get_collection(name,embedding_function=embed_fn)
     

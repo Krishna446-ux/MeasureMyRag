@@ -46,7 +46,6 @@ def delete_bm25_store(index_path: str | Path) -> None:
         shutil.rmtree(path)
     except Exception as e:
         print(f"Error While loading/creating BM_25 {e}")
-        raise
 
 #This is to make sure that when i pass the string to get_retriever, we make sure that its between these two only
 #Annotated and Literal are part of Python, Annotated and typehint and only for dev, it is not enforced

@@ -63,11 +63,11 @@ def save_batches(chunks:list[Chunk],collection:chromadb.Collection):
     )
 
 def delete_collections(name:str):
+    #Remove the raise from here, if present then delete otherwise all good
     try:
         client.delete_collection(name=name)
     except Exception as e:
         print(f"Error While deleting collections {e}")
-        raise
         
 
 def save_collections(chunks:list[Chunk],name:str="fastapi_hieharchial"):

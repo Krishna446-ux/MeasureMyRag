@@ -1,7 +1,7 @@
 import os
 import json
 from retriever import  Retriever_Output,RETRIEVERS,Retriever_Input
-from generator import generate_answer,generator_answer,PipelineStageError
+from generator import generate_answer, generator_answer, PipelineStageError, GeneratorLLMError
 from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -125,16 +125,27 @@ def calculate_scores(retriever: str = "hybrid_markdown", top_k: int = 5,mode:str
             continue
 
         print(f"[{qid}] Evaluating...")
-        if(mode=="golden"):
-            #This is for generator eval, Generator eval has all the same thing
-            # except we change the retrieved chunks with chunks that we expect from a perfect retriever
-            # this way we isolate the working of an generator
-            chunks=[Retriever_Output(chunk_id=src["doc_id"],content=src["context_text"],source=src["source"],score=1.0,title="") for src in query["expected_sources"]]
+        if mode == "golden":
+            # This is for generator eval: use expected sources as perfect retrieval context.
+            chunks = [
+                Retriever_Output(
+                    chunk_id=src["doc_id"],
+                    content=src["context_text"],
+                    source=src["source"],
+                    score=1.0,
+                    title="",
+                )
+                for src in query["expected_sources"]
+            ]
         else:
             inp = Retriever_Input(query=question, top_k=top_k)
             chunks = RETRIEVERS[retriever](inp)
 
-        ans = generate_answer(question, chunks)
+        try:
+            ans = generate_answer(question, chunks)
+        except GeneratorLLMError as e:
+            print(f"[{qid}] Generator failed due to error: {e}. Skipping for now.")
+            continue
 
         formatted_chunks = "\n\n".join(
             f"[Chunk {i}]\n{chunk.content}" for i, chunk in enumerate(chunks, start=1)

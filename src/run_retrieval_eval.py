@@ -30,7 +30,7 @@ if __name__=="__main__":
         else:
             if args.force or name not in eval_data:
                 data=retriever_data(name,args.top_k)
-                eval_data[name]=data
+                eval_data.setdefault(name, {}).update(data)
         
     # RETRIEVER_EVAL_PATH.parent.mkdir(parents=True, exist_ok=True)  # Creates the folder if missing
     RETRIEVER_EVAL_PATH.write_text(json.dumps(eval_data, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -58,35 +58,30 @@ def _format_context(chunks: list[Retriever_Output]) -> str:
     parts: list[str] = []
     for i, chunk in enumerate(chunks, start=1):
         # Retriever_Output fields: chunk_id, content, source, title, score
-        #Python implictly joins strnig that sit together with
-        #\n or whitespace 
-        
         parts.append(
             f"[Chunk {i}]\n"
             f"Source: {chunk.source}\n"
             f"Title: {chunk.title}\n"
             f"Content:\n{chunk.content}"
         )
-#         • parts is your list of individual strings (one 
-#           string per chunk, created by parts.append(...)).
-# • "\n\n---\n\n" is the separator placed between items:
-# 	• \n\n — creates a blank line after the previous chunk.
-# 	• --- — draws a clean Markdown horizontal divider.
-# 	• \n\n — creates a blank line before the next chunk.
 
     return "\n\n---\n\n".join(parts)
-def call_judge_with_retry(fn, stage_name="generator",error=GeneratorLLMError,max_retries=3):
-    last_error=None
+def call_judge_with_retry(fn, stage_name="generator", error=GeneratorLLMError, max_retries=3):
+    last_error = None
     for attempt in range(max_retries):
         try:
             return fn()
         except (APIConnectionError, APITimeoutError, APIStatusError) as e:
-            last_error=e
+            last_error = e
             wait = 5 * (attempt + 1)
-            print(f"Generator API error ({e}).Make sure to run Ollama Serve Retrying in {wait}s...")
+            print(
+                f"Generator API error ({e}). "
+                f"Make sure Ollama is running and the model is loaded (`ollama serve` / `ollama ps`). "
+                f"Retrying in {wait}s... (attempt {attempt + 1}/{max_retries})"
+            )
             time.sleep(wait)
-        
-    raise error(f"{stage_name} raised an error") from last_error
+
+    raise error(f"{stage_name} raised an error after {max_retries} retries") from last_error
 
 def generate_answer(query: str, chunks: list[Retriever_Output]) -> generator_answer:
     """
@@ -113,14 +108,14 @@ def generate_answer(query: str, chunks: list[Retriever_Output]) -> generator_ans
     
     def _judge_call():
         return _client.chat.completions.create(
-        model=OLLAMA_MODEL,
-        temperature=0,
-        timeout=120,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
-    )
+            model=OLLAMA_MODEL,
+            temperature=0,
+            timeout=300,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_prompt},
+            ],
+        )
     
     response = call_judge_with_retry(_judge_call)
     answer = (response.choices[0].message.content or "").strip()

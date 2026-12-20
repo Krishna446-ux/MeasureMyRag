@@ -29,7 +29,7 @@ jobs:
 
       - name: Build missing indexes
         working-directory: src
-        run: uv run python -m build_index -force
+        run: uv run python -m build_index --force
 
       - name: Run retrieval eval & check thresholds
         working-directory: src
